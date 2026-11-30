@@ -2,8 +2,8 @@
 // Blog listing — blogs fetched server-side, titles visible in initial HTML.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { Suspense } from "react";
 import BlogClient from "../src/Pages/Blog";
+import CustomHeroSection from "../src/components/CustomHeroSection";
 
 // export const revalidate = 300;
 
@@ -103,10 +103,10 @@ export default async function Page() {
         </ul>
       </noscript>
 
+      <CustomHeroSection heading="Hot Topics" path="Blog " bgImage="CustomHeroAssets/banners.png" />
+
       {/* ✅ Client component — receives SSR data as props */}
-      <Suspense fallback={null}>
-        <BlogClient initialBlogs={blogs} initialCategories={categories} initialTotalPages={totalPages} />
-      </Suspense>
+      <BlogClient initialBlogs={blogs} initialCategories={categories} initialTotalPages={totalPages} />
     </>
   );
 }

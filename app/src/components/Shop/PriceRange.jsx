@@ -117,7 +117,8 @@ const PriceRange = ({ onFilter, isCategoryShown, initialCategories = [] }) => {
                             max={max}
                             value={priceFrom}
                             onChange={handleMinChange}
-                            className="absolute w-full h-1.5 appearance-none slider-thumb-custom min-thumb"
+                            aria-label="Minimum price"
+                            className="absolute w-full h-6 appearance-none slider-thumb-custom min-thumb"
                             style={{ zIndex: priceFrom > priceTo ? 5 : 3 }}
                         />
                         <input
@@ -126,7 +127,8 @@ const PriceRange = ({ onFilter, isCategoryShown, initialCategories = [] }) => {
                             max={max}
                             value={priceTo}
                             onChange={handleMaxChange}
-                            className="absolute w-full h-1.5 appearance-none slider-thumb-custom max-thumb"
+                            aria-label="Maximum price"
+                            className="absolute w-full h-6 appearance-none slider-thumb-custom max-thumb"
                             style={{ zIndex: priceFrom < priceTo ? 5 : 3 }}
                         />
                         <div className="absolute top-0 h-1.5 w-full bg-gray-300 rounded"></div>
@@ -181,8 +183,8 @@ const PriceRange = ({ onFilter, isCategoryShown, initialCategories = [] }) => {
                         <div>
                             <h3 className="text-[#9F9F9F] text-xl font-bazaar mt-4">Product Categories</h3>
                             <div className="relative">
-                                <input type="text" value={searchTerm} onChange={handleSearch} className="w-full p-1.5 text-black rounded my-2" placeholder="Product name" />
-                                <button type="button">
+                                <input type="text" value={searchTerm} onChange={handleSearch} className="w-full p-1.5 text-black rounded my-2" placeholder="Product name" aria-label="Search product categories" />
+                                <button type="button" aria-label="Search categories">
                                     <CiSearch className="absolute text-xl text-[#606060] top-4 right-2" />
                                 </button>
                             </div>

@@ -78,7 +78,7 @@ function ContactUs() {
            </div> */}
             <div className='flex flex-col m-20 mb-0 md:m-0 md:w-1/4  justify-center '>
                 <Image data-aos='fade-left' src={`${Image_Url}CustomHeroAssets/banners.png`} className='hidden md:block absolute right-0 w-32' alt="" width={500} height={500} />
-                <h3 className='text-3xl text-center -mt-10 font-bold font-bazaar m-4'>Get In Touch</h3>
+                <h2 className='text-3xl text-center -mt-10 font-bold font-bazaar m-4'>Get In Touch</h2>
                 <p className='text-center text-sm'>We're here to assist you with any information you need. Let's start a conversation.</p>
 
                 {/* Contact Info */}
@@ -134,8 +134,9 @@ function ContactUs() {
                 <form onSubmit={handleSubmit} className="text-white p-6 rounded-lg md:w-4/5 w-11/12">
                     <div className='flex flex-col md:flex-row m-0'>
                         <div className="m-4 md:w-1/2">
-                            <label className="block text-xl mb-2">First Name</label>
+                            <label htmlFor="first_name" className="block text-xl mb-2">First Name</label>
                             <input
+                                id="first_name"
                                 type="text"
                                 name="first_name"
                                 value={formData.first_name}
@@ -154,8 +155,9 @@ function ContactUs() {
                         </div>
 
                         <div className="m-4 md:w-1/2">
-                            <label className="block text-xl mb-2">Mobile Number</label>
+                            <label htmlFor="mobile_no" className="block text-xl mb-2">Mobile Number</label>
                             <input
+                                id="mobile_no"
                                 type="number"
                                 name="mobile_no"
                                 value={formData.mobile_no}
@@ -168,8 +170,9 @@ function ContactUs() {
                     </div>
 
                     <div className="m-4">
-                        <label className="block text-xl mb-2">Email</label>
+                        <label htmlFor="contact_email" className="block text-xl mb-2">Email</label>
                         <input
+                            id="contact_email"
                             type="email"
                             name="email"
                             value={formData.email}
@@ -181,8 +184,9 @@ function ContactUs() {
                     </div>
 
                     <div className="m-4">
-                        <label className="block text-xl mb-2">Message</label>
+                        <label htmlFor="contact_message" className="block text-xl mb-2">Message</label>
                         <textarea
+                            id="contact_message"
                             name="message"
                             value={formData.message}
                             onChange={handleChange}

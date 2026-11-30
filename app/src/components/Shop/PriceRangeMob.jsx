@@ -90,7 +90,7 @@ const PriceRangeMob = ({ isFilter, setIsFilter, onFilter, isCategoryShown, initi
                     <div>
                         <div className="flex justify-between items-center">
                             <h2 className='text-4xl'>Filter</h2>
-                            <button onClick={() => setIsFilter(false)} type="button">
+                            <button onClick={() => setIsFilter(false)} type="button" aria-label="Close filters">
                                 <RxCross2 className='text-4xl rounded-full p-2 bg-white text-[#1E7773]' />
                             </button>
                         </div>
@@ -110,7 +110,8 @@ const PriceRangeMob = ({ isFilter, setIsFilter, onFilter, isCategoryShown, initi
                                 max={max}
                                 value={priceFrom}
                                 onChange={handleMinChange}
-                                className="absolute w-full h-1.5 appearance-none slider-thumb-custom min-thumb"
+                                aria-label="Minimum price"
+                                className="absolute w-full h-6 appearance-none slider-thumb-custom min-thumb"
                                 style={{ zIndex: priceFrom > priceTo ? 5 : 3 }}
                             />
 
@@ -121,7 +122,8 @@ const PriceRangeMob = ({ isFilter, setIsFilter, onFilter, isCategoryShown, initi
                                 max={max}
                                 value={priceTo}
                                 onChange={handleMaxChange}
-                                className="absolute w-full h-1.5 appearance-none slider-thumb-custom max-thumb"
+                                aria-label="Maximum price"
+                                className="absolute w-full h-6 appearance-none slider-thumb-custom max-thumb"
                                 style={{ zIndex: priceFrom < priceTo ? 5 : 3 }}
                             />
 
@@ -202,8 +204,9 @@ const PriceRangeMob = ({ isFilter, setIsFilter, onFilter, isCategoryShown, initi
                                         onChange={handleSearch}
                                         className="w-full p-1.5 text-white rounded my-2"
                                         placeholder="Product name"
+                                        aria-label="Search product categories"
                                     />
-                                    <button type="button">
+                                    <button type="button" aria-label="Search categories">
                                         <CiSearch className="absolute text-xl text-[#606060] top-4 right-2" />
                                     </button>
                                 </div>

@@ -1,7 +1,6 @@
 "use client";
 import React, { useEffect, useState } from 'react'
 import Image from 'next/image';
-import CustomHeroSection from '../components/CustomHeroSection'
 import { CiSearch } from 'react-icons/ci';
 import { Assets_Url, Image_Url } from '../const';
 import axios from '../Utils/axios';
@@ -122,10 +121,10 @@ function Blog({ initialBlogs = [], initialCategories = [], initialTotalPages = 1
 
     return (
         <div className="relative py-16">
-            <CustomHeroSection heading='Hot Topics' path='Blog ' bgImage="CustomHeroAssets/banners.png" />
             <div className="lg:hidden flex justify-end p-4">
                 <button
                     onClick={toggleSidebar}
+                    aria-label="Open blog categories"
                     className="text-white text-xl flex justify-center items-center bg-[#1E7773] p-2 rounded-full"
                 >
                     <RiFilter3Line />
@@ -141,7 +140,7 @@ function Blog({ initialBlogs = [], initialCategories = [], initialTotalPages = 1
                         {blogs.length > 0 ? (
                             blogs.map((data) => (
                                 <div className='w-full' key={data.id}>
-                                    <Link href={`/${data.slug}`} data-aos="fade-up" className="flex flex-col gap-3 py-4 justify-center items-start" aria-label={`Read ${data.title}`}>
+                                    <Link href={`/${data.slug}`} data-aos="fade-up" className="flex flex-col gap-3 py-4 justify-center items-start">
                                         <Image
                                             className="rounded-xl w-full h-[220px] md:h-[260px] object-cover"
                                             src={
@@ -268,6 +267,7 @@ export const BlogSidebar = ({ onCategorySelect, toggleSidebar, isSidebarOpen, bl
             <div className="lg:hidden flex justify-end">
                 <button
                     onClick={toggleSidebar}
+                    aria-label="Close blog categories"
                     className="text-white text-xl p-2"
                 >
                     <RxCross2 />
@@ -279,6 +279,7 @@ export const BlogSidebar = ({ onCategorySelect, toggleSidebar, isSidebarOpen, bl
                 <input
                     type="text"
                     placeholder='Search...'
+                    aria-label="Search blog posts"
                     value={searchTerm}
                     onChange={handleSearch}
                     className='bg-[#33333F] focus:outline-none'

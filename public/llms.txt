@@ -1,0 +1,11 @@
+# Disposable Bazaar
+
+Disposable food packaging, custom printing, and sustainable takeaway containers.
+
+- [Home](https://dispasible-bazar-persnal.vercel.app/)
+- [Shop all products](https://dispasible-bazar-persnal.vercel.app/shop/)
+- [Blog](https://dispasible-bazar-persnal.vercel.app/blog/)
+- [About us](https://dispasible-bazar-persnal.vercel.app/about-us/)
+- [Contact us](https://dispasible-bazar-persnal.vercel.app/contact-us/)
+- [Customization](https://dispasible-bazar-persnal.vercel.app/customization/)
+- [Bundles](https://dispasible-bazar-persnal.vercel.app/bundles/)

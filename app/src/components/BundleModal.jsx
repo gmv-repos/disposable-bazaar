@@ -40,7 +40,7 @@ export const BundleModal = () => {
                                             {item.product_name?.split(" ").slice(0, 2).join(" ")}
                                             {item.product_name?.split(" ").length > 2 ? ".." : ""}
                                         </h4>
-                                        <button onClick={() => removeFromCart(item.id)}>
+                                        <button onClick={() => removeFromCart(item.id)} aria-label="Remove item from cart">
                                             <FiX size={20} className="text-[#323232]" />
                                         </button>
                                     </div>

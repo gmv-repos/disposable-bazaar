@@ -45,14 +45,11 @@ export async function generateMetadata() {
 
 // 🟩 Load ContactUs Component
 
-import React, { Suspense } from "react";
 import ContactUs from "../src/Pages/ContactUs";
 
 // export const revalidate = 3600;
 export default function Page() {
   return (
-    <Suspense fallback={<div>Loading...</div>}>
-      <ContactUs />
-    </Suspense>
+    <ContactUs />
   );
 }

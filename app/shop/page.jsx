@@ -1,8 +1,11 @@
 // ─── SERVER COMPONENT ─────────────────────────────────────────────────────────
-import { Suspense } from "react";
 import CustomHeroSection from "../src/components/CustomHeroSection";
 import ShopClient from "../src/Pages/ShopClient";
 import { resolveCanonical } from "../lib/getCanonicalUrl";
+import {
+  fetchCompactCategories,
+  fetchCompactProducts,
+} from "../lib/product-summaries";
 import { API_BASE } from "../../constants/constants";
 // import ShopClient from "../src/Pages/ShopClient";
 
@@ -25,34 +28,11 @@ async function getPageData() {
 }
 
 async function fetchProducts() {
-  try {
-    const res = await fetch(
-      `${API_BASE}/search/product?sort_by=1`,
-      { cache: "no-store", signal: AbortSignal.timeout(15000) }
-    );
-    if (!res.ok) return [];
-    const json = await res.json();
-    const data = json?.data;
-    if (Array.isArray(data)) return data;
-    if (Array.isArray(data?.is_customizeable)) return data.is_customizeable;
-    return [];
-  } catch {
-    return [];
-  }
+  return fetchCompactProducts("?sort_by=1");
 }
 
 async function fetchCategories() {
-  try {
-    const res = await fetch(
-      `${API_BASE}/product/category`,
-      { cache: "no-store", signal: AbortSignal.timeout(15000) }
-    );
-    if (!res.ok) return [];
-    const json = await res.json();
-    return json?.data || [];
-  } catch {
-    return [];
-  }
+  return fetchCompactCategories();
 }
 
 export async function generateMetadata() {
@@ -95,15 +75,13 @@ export default async function Page() {
       )}
 
       <div className="pt-1 md:pt-4">
-        <Suspense fallback={<div className="h-64 bg-[#20202c]" />}>
-          <CustomHeroSection
-            heading="Shop All"
-            path="Shop"
-            custom="shop"
-            bgImage="/CustomHeroAssets/shopbanner.jpeg"
-            hideContent={true}
-          />
-        </Suspense>
+        <CustomHeroSection
+          heading="Shop All"
+          path="Shop"
+          custom="shop"
+          bgImage="/CustomHeroAssets/shopbanner.jpeg"
+          hideContent={true}
+        />
 
         {/* SSR product links — Google indexes these immediately */}
         <noscript>
@@ -124,9 +102,7 @@ export default async function Page() {
           </ul>
         </noscript>
 
-        <Suspense fallback={null}>
-          <ShopClient initialProducts={products} initialCategories={categories} />
-        </Suspense>
+        <ShopClient initialProducts={products} initialCategories={categories} />
       </div>
     </>
   );

@@ -3,11 +3,12 @@
 // notFound() only for genuinely missing categories, not API failures.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import CustomHeroSection from "../../src/components/CustomHeroSection";
 import CategoryPageClient from "./CategoryPageClient";
 import { resolveCanonical } from "../../lib/getCanonicalUrl";
 import { fetchJson } from "../../lib/fetchWithTimeout";
+import { toCategorySummary, toProductSummary } from "../../lib/product-summaries";
 import { API_BASE } from "../../../constants/constants";
 
 export const dynamic = "force-dynamic";
@@ -34,7 +35,7 @@ function findCatBySlug(cats, targetSlug) {
 async function getPageData(slug) {
   try {
     const { data: catData } = await fetchJson(`${API_BASE}/product/category`, {
-      cache: "no-store",
+      next: { revalidate: 300 },
     });
 
     if (!catData?.data)
@@ -46,13 +47,17 @@ async function getPageData(slug) {
 
     const { data: prodData } = await fetchJson(
       `${API_BASE}/search/product?category_id=${cat.id}&sort_by=1`,
-      { cache: "no-store" },
+      { next: { revalidate: 300 } },
     );
+
+    const products = Array.isArray(prodData?.data)
+      ? prodData.data.map(toProductSummary).filter(Boolean)
+      : [];
 
     return {
       cat,
-      products: prodData?.data || [],
-      category: prodData?.category || cat,
+      products,
+      category: toCategorySummary(prodData?.category || cat),
       apiDown: false,
     };
   } catch (err) {
@@ -139,19 +144,15 @@ export default async function Page({ params }) {
             dangerouslySetInnerHTML={{ __html: schema }}
           />
         )}
-        <Suspense fallback={null}>
-          <CategoryPageClient
-            initialData={cat ? { products, category } : null}
-          />
-        </Suspense>
+        <CategoryPageClient
+          initialData={cat ? { products, category } : null}
+        />
       </>
     );
   } catch (err) {
     console.error("[category/page] render error:", err?.message);
     return (
-      <Suspense fallback={null}>
-        <CategoryPageClient initialData={null} />
-      </Suspense>
+      <CategoryPageClient initialData={null} />
     );
   }
 }

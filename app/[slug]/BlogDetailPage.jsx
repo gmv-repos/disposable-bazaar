@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useState } from 'react';
+import Image from 'next/image';
 import { Image_Url, Assets_Url } from '../src/const';
 import { RiFilter3Line } from 'react-icons/ri';
 import { RxCross2 } from 'react-icons/rx';
@@ -106,20 +107,25 @@ const BlogDetail = ({ initialBlog = null, initialRecommended = [] }) => {
     );
   }
 
+  const coverImageUrl = blog?.main_image
+    ? `${Assets_Url}${blog.main_image}`.replace(/\/+$/, '')
+    : `${Image_Url}BlogsSection/BlogCover.svg`;
   return (
     <div className='bg-[#20202C] w-full overflow-x-hidden'>
       {/* Blog Cover */}
       {blog && (
         <div
-          className="flex items-end relative min-h-[250px] sm:min-h-[350px] md:min-h-[450px] lg:min-h-[550px] text-white w-full"
-          style={{
-            background: `url('${blog.main_image ? `${Assets_Url}${blog.main_image}`.replace(/\/+$/, '') : Image_Url + "BlogsSection/BlogCover.svg"}')`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            width: '100%',
-            height: '25rem',
-          }}
+          className="flex items-end relative min-h-[250px] sm:min-h-[350px] md:min-h-[450px] lg:min-h-[550px] text-white w-full bg-[#20202c]"
+          style={{ width: '100%', height: '25rem' }}
         >
+          <Image
+            fill
+            priority
+            src={coverImageUrl}
+            alt=""
+            className="object-cover"
+            sizes="100vw"
+          />
           <div className="absolute inset-0 bg-black/55" />
           <div className='px-4 sm:px-6 md:px-10 lg:pl-32 lg:pb-24 pb-12 relative z-10 w-full'>
             <div className='flex gap-2 flex-wrap text-sm sm:text-base'>
@@ -136,6 +142,7 @@ const BlogDetail = ({ initialBlog = null, initialRecommended = [] }) => {
         <div className="lg:hidden flex justify-end p-3 sm:p-4">
           <button
             onClick={toggleSidebar}
+            aria-label="Open blog categories"
             className="text-white text-xl flex justify-center items-center bg-[#1E7773] p-2 rounded-full"
           >
             <RiFilter3Line />
@@ -219,7 +226,7 @@ const MobileSidebar = ({ isSidebarOpen, toggleSidebar, onCategorySelect, categor
           }`}
       >
         <div className="flex justify-end mb-4">
-          <button onClick={toggleSidebar} className="text-white text-xl p-2">
+          <button onClick={toggleSidebar} aria-label="Close blog categories" className="text-white text-xl p-2">
             <RxCross2 />
           </button>
         </div>

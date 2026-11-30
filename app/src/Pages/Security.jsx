@@ -60,10 +60,11 @@ export const Security = () => {
                 <form onSubmit={updatePassword}>
                     {/* Current Password */}
                     <div className="mb-4">
-                        <label className="block text-sm  text-white mb-1">
+                        <label htmlFor="currentPassword" className="block text-sm  text-white mb-1">
                             Current Password
                         </label>
                         <input
+                            id="currentPassword"
                             type="password"
                             name="currentPassword"
                             placeholder='********'
@@ -76,10 +77,11 @@ export const Security = () => {
 
                     {/* New Password */}
                     <div className="mb-4">
-                        <label className="block text-sm  text-white mb-1">
+                        <label htmlFor="newPassword" className="block text-sm  text-white mb-1">
                             New Password
                         </label>
                         <input
+                            id="newPassword"
                             type="password"
                             name="newPassword"
                             value={passwordData.newPassword}
@@ -91,10 +93,11 @@ export const Security = () => {
 
                     {/* Confirm New Password */}
                     <div className="mb-4">
-                        <label className="block text-sm  text-white mb-1">
+                        <label htmlFor="confirmPassword" className="block text-sm  text-white mb-1">
                             Confirm New Password
                         </label>
                         <input
+                            id="confirmPassword"
                             type="password"
                             name="confirmPassword"
                             value={passwordData.confirmPassword}

@@ -6,16 +6,15 @@ import "swiper/css/navigation";
 import "swiper/css/autoplay";
 import "swiper/css/pagination";
 import { Autoplay } from "swiper/modules";
-import { Assets_Url } from "../../const";
+import { Assets_Url, Image_Not_Found } from "../../const";
 import Aos from "aos";
 import "aos/dist/aos.css";
 import { useEffect, useState } from "react";
 import axios from "../../Utils/axios";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 const Products = () => {
   const [product, setProduct] = useState([]);
-  const router = useRouter();
 
   useEffect(() => {
     Aos.init({ duration: 2000, delay: 0 });
@@ -27,7 +26,19 @@ const Products = () => {
         const response = await axios.public.get(
           "product/category?sectionName=oneStopShop"
         );
-        setProduct(response.data.data);
+        const categories = (response.data.data || []).map((category) => {
+          const rawImage = String(category.image || "").trim();
+          const normalizedImage = rawImage
+            ? `${Assets_Url}/${rawImage.replace(/^\/+/, "")}`
+            : Image_Not_Found;
+          return {
+            ...category,
+            image: normalizedImage.includes("empty2.png")
+              ? Image_Not_Found
+              : normalizedImage,
+          };
+        });
+        setProduct(categories);
       } catch (error) {
         console.log("Error", error);
       }
@@ -35,10 +46,6 @@ const Products = () => {
 
     fetchData();
   }, []);
-
-  const handleCategoryLink = (product) => {
-    router.push(`/product-category/${product.slug}/`);
-  };
 
   return (
     <div className="w-full py-25 text-white">
@@ -77,14 +84,15 @@ const Products = () => {
       >
         {product.map((product, index) => (
           <SwiperSlide key={index}>
-            <div
+            <Link
               data-aos="fade-up"
+              href={`/product-category/${product.slug}/`}
+              aria-label={`Explore ${product.name}`}
               className={`${
                 index % 2 === 0 ? "mb-10" : "mt-10"
               } relative cursor-pointer flex md:ml5 md:mx-2 rounded-2xl flex-col items-center overflow-hidden lg:h-96 sm:h-80 h-72`}
-              onClick={() => handleCategoryLink(product)}
               style={{
-                background: `url('${Assets_Url}${product.image}')`,
+                background: `url('${product.image}')`,
                 backgroundSize: "cover",
                 backgroundPosition: "center",
                 width: "100%",
@@ -92,14 +100,11 @@ const Products = () => {
             >
               <div className="absolute bottom-0 w-full p-4 bg-gradient-to-t from-black/70 to-transparent">
                 <p className="md:text-[30px] text-2xl font-bazaar">{product.name}</p>
-                <button
-                  className="mt-5 w-full bg-teal-600 cursor-pointer text-white py-3 md:text-[15px] text-xs font-bazaar px-4 rounded-lg "
-                  onClick={() => handleCategoryLink(product)}
-                >
+                <span className="mt-5 w-full bg-teal-600 text-white py-3 md:text-[15px] text-xs font-bazaar px-4 rounded-lg text-center">
                   EXPLORE PRODUCTS
-                </button>
+                </span>
               </div>
-            </div>
+            </Link>
           </SwiperSlide>
         ))}
       </Swiper> 

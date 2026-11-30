@@ -6,6 +6,7 @@ import { PiCaretDownThin, PiCaretUpThin } from "react-icons/pi";
 import { FiCornerDownRight } from "react-icons/fi";
 import axios from "../../Utils/axios";     
 import { useSearchParams } from "next/navigation";
+import "../Shop/Shop.css";
 
 const CustomPriceRange = ({ onFilter }) => {
   const min = 0;
@@ -167,7 +168,8 @@ const CustomPriceRange = ({ onFilter }) => {
                   max={max}
                   value={priceFrom}
                   onChange={handleMinChange}
-                  className="absolute w-full h-1.5 appearance-none slider-thumb-custom min-thumb"
+                  aria-label="Minimum price"
+                  className="absolute w-full h-6 appearance-none slider-thumb-custom min-thumb"
                 />
                 <input
                   type="range"
@@ -175,7 +177,8 @@ const CustomPriceRange = ({ onFilter }) => {
                   max={max}
                   value={priceTo}
                   onChange={handleMaxChange}
-                  className="absolute w-full h-1.5 appearance-none slider-thumb-custom max-thumb"
+                  aria-label="Maximum price"
+                  className="absolute w-full h-6 appearance-none slider-thumb-custom max-thumb"
                 />
 
                 <div className="absolute top-0 h-1.5 w-full bg-gray-300 rounded"></div>

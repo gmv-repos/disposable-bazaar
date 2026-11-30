@@ -392,7 +392,7 @@ function ShopDetails({ initialData = null, initialReviews = null }) {
                     / {productDetail?.product?.name || "Product Name"}
                 </p>
             </div>
-            <main className=''>
+            <div className=''>
                 <section className='flex lg:flex-row flex-col gap-8'>
                     <div className="lg:w-3/5 md:h-[34rem] h-[20rem] flex flex-row md:gap-5 gap-2">
                         {/* Thumbnails */}
@@ -439,6 +439,7 @@ function ShopDetails({ initialData = null, initialReviews = null }) {
                                     className="w-full h-full object-cover rounded-lg absolute inset-0"
                                     width={500}
                                     height={500}
+                                    priority
                                 />
                             ) : (
                                 <Image
@@ -449,6 +450,7 @@ function ShopDetails({ initialData = null, initialReviews = null }) {
                                     className="w-full h-full object-cover rounded-lg absolute inset-0"
                                     width={500}
                                     height={500}
+                                    priority
                                 />
                             )}
                         </div>
@@ -464,13 +466,15 @@ function ShopDetails({ initialData = null, initialReviews = null }) {
                             </h1>
                         </div>
                         <div className="relative w-fit" ref={dropdownRef}>
-                            <h3
+                            <button
+                                type="button"
+                                aria-expanded={brandsOpen}
                                 onClick={() => setBrandsOpen(!brandsOpen)}
                                 className="md:text-xl flex flex-row gap-4 cursor-pointer items-center text-md font-semibold border p-2 rounded-lg px-4"
                             >
                                 Brand: {selectedBrands || "Brand Name"}
                                 <FaAngleDown className={`${brandsOpen ? "rotate-180" : ""} duration-300`} />
-                            </h3>
+                            </button>
                             {brandsOpen && (
                                 <div className="absolute top-14 left-0 py-2 overflow-auto rounded-lg z-10 w-75 h-32 bg-white shadow-md border">
                                     {brands.map((data) => (
@@ -680,10 +684,10 @@ function ShopDetails({ initialData = null, initialReviews = null }) {
                 {/* Product Description and Additional Information */}
                 <section className='flex flex-col gap-8 md:py-20 py-5'>
                     <div className="flex flexrow w-full border-b border-[#1E7773] justify-center items-center">
-                        <div className="flex flex-row justify-center md:gap-5 gap-2 items-center">
-                            <h2 onClick={() => setProductTextDetail('Description')} className={`font-bazaar cursor-pointer py-2 ${productTextDetail === 'Description' ? ' border-b-2 border-[#1E7773]' : 'text-[#55555F]'} md:text-xl text-xs`}>Product Description</h2>
-                            <h2 onClick={() => setProductTextDetail('Additional information')} className={`font-bazaar cursor-pointer py-2 ${productTextDetail === 'Additional information' ? ' border-b-2 border-[#1E7773]' : 'text-[#55555F]'} md:text-xl text-xs`}>Additional information</h2>
-                            <h2 onClick={() => setProductTextDetail('Watch Product Video')} className={`font-bazaar cursor-pointer py-2 ${productTextDetail === 'Watch Product Video' ? ' border-b-2 border-[#1E7773]' : 'text-[#55555F]'} md:text-xl text-xs`}>Watch Product Video</h2>
+                        <div className="flex flex-row justify-center md:gap-5 gap-2 items-center" role="tablist" aria-label="Product information">
+                            <button type="button" role="tab" aria-selected={productTextDetail === 'Description'} onClick={() => setProductTextDetail('Description')} className={`font-bazaar cursor-pointer py-2 ${productTextDetail === 'Description' ? ' border-b-2 border-[#1E7773]' : 'text-gray-400'} md:text-xl text-xs`}>Product Description</button>
+                            <button type="button" role="tab" aria-selected={productTextDetail === 'Additional information'} onClick={() => setProductTextDetail('Additional information')} className={`font-bazaar cursor-pointer py-2 ${productTextDetail === 'Additional information' ? ' border-b-2 border-[#1E7773]' : 'text-gray-400'} md:text-xl text-xs`}>Additional information</button>
+                            <button type="button" role="tab" aria-selected={productTextDetail === 'Watch Product Video'} onClick={() => setProductTextDetail('Watch Product Video')} className={`font-bazaar cursor-pointer py-2 ${productTextDetail === 'Watch Product Video' ? ' border-b-2 border-[#1E7773]' : 'text-gray-400'} md:text-xl text-xs`}>Watch Product Video</button>
                         </div>
                     </div>
                     <div className="text-white">
@@ -732,7 +736,7 @@ function ShopDetails({ initialData = null, initialReviews = null }) {
 
                 <div className="relative z-10"></div>
                 <Review productId={productId} setProductReview={setProductReview} productReview={productReview} />
-            </main>
+            </div>
 
             {/* Background decorations */}
             <div className="absolute top-[44rem] right-0 md:w-28 w-16 h-16 md:h-28 relative">

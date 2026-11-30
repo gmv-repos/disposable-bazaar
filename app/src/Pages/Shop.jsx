@@ -258,7 +258,7 @@ function Shop() {
                     : "Shop All"}
                 </p>
 
-                <button onClick={() => setIsFilter(true)}>
+                <button onClick={() => setIsFilter(true)} aria-label="Open filters" type="button">
                   <RiFilter3Line className="lg:hidden block text-4xl rounded-full p-2 bg-[#1E7773]" />
                 </button>
               </div>

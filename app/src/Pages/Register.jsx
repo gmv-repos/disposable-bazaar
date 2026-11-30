@@ -199,6 +199,7 @@ import axios from '../Utils/axios'; // Adjust path as necessary
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 import Link from 'next/link';
+import Image from 'next/image';
 // import { useNavigate } from 'react-router-dom';
 import { useRouter } from 'next/navigation';
 import { setAccessToken, setUserData } from '../Utils/storage';
@@ -298,20 +299,22 @@ function Register() {
                     onSubmit={handleSubmit}
                 >
                     <input
-                        className="w-4/5 p-2 px-4 border-2 border-[#55555f] bg-transparent placeholder-[#55555f] text-white rounded-lg "
+                        className="w-4/5 p-2 px-4 border-2 border-[#55555f] bg-transparent placeholder-gray-400 text-white rounded-lg "
                         type="text"
                         name="name"
                         placeholder="Name"
+                        aria-label="Name"
                         required
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                     />
 
                     <input
-                        className="w-4/5 p-2 px-4  border-2 border-[#55555f] bg-transparent  rounded-lg placeholder-[#55555f]"
+                        className="w-4/5 p-2 px-4  border-2 border-[#55555f] bg-transparent  rounded-lg placeholder-gray-400"
                         type="email"
                         name="email"
                         placeholder="Email"
+                        aria-label="Email"
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
@@ -323,6 +326,7 @@ function Register() {
                             type="password"
                             name="password"
                             placeholder="Password"
+                            aria-label="Password"
                             required
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
@@ -333,6 +337,7 @@ function Register() {
                             type="password"
                             name="confirmPassword"
                             placeholder="Confirm Password"
+                            aria-label="Confirm Password"
                             required
                             value={confirmPassword}
                             onChange={(e) => setConfirmPassword(e.target.value)}
@@ -348,20 +353,26 @@ function Register() {
                         {loading ? 'REGISTERING...' : 'REGISTER'}
                     </button>
                 </form>
-                <img
-                    className="absolute z-0 top-10 right-0 w-16 hscreen"
+                <Image
+                    className="absolute z-0 top-10 right-0 w-16 h-auto"
                     src={`${Image_Url}basket.svg`}
-                    alt="bgGradient"
+                    alt=""
+                    width={121}
+                    height={174}
                 />
-                <img
-                    className="absolute z-0 top-30 left-0 w-12 hscreen"
+                <Image
+                    className="absolute z-0 top-30 left-0 w-12 h-auto"
                     src={`${Image_Url}plate.svg`}
-                    alt="bgGradient"
+                    alt=""
+                    width={66}
+                    height={105}
                 />
-                <img
-                    className="absolute z-0 bottom-0 right-20 w-20 hscreen"
+                <Image
+                    className="absolute z-0 bottom-0 right-20 w-20 h-auto"
                     src={`${Image_Url}FooterAssets/footerCenterImg.svg`}
-                    alt="bgGradient"
+                    alt=""
+                    width={159}
+                    height={97}
                 />
             </div>
             <ToastContainer autoClose={500} />

@@ -44,7 +44,6 @@ function Blogs() {
             key={index}
             data-aos="fade-up"
             className="flex flex-col gap-2 py-4 w-full justify-center items-start"
-            aria-label={`Read ${data.title}`}
         >
             <SafeImage
                 className="rounded-2xl w-full h-[200px] md:h-[380px] object-cover"
@@ -92,10 +91,11 @@ function Blogs() {
             </div>
 
             <div data-aos='fade-up' className="flex justify-center md:pt-10">
-                <Link href='/blog/' aria-label="Read all latest blog posts">
-                    <button className='font-bazaar bg-[#1E7773] text-white p-3 pt-3 rounded-lg cursor-pointer px-5 md:mt-5'>
-                        READ MORE
-                    </button>
+                <Link
+                    href='/blog/'
+                    className='font-bazaar bg-[#1E7773] text-white p-3 pt-3 rounded-lg cursor-pointer px-5 md:mt-5 inline-block'
+                >
+                    VIEW ALL BLOGS
                 </Link>
             </div>
 

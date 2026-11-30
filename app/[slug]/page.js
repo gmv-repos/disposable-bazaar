@@ -2,7 +2,6 @@
 // Blog detail — crawler-safe SSR. Never throws 500.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { Suspense } from "react";
 import BlogDetailPage from "./BlogDetailPage";
 import { resolveCanonical } from "../lib/getCanonicalUrl";
 import { fetchJson } from "../lib/fetchWithTimeout";
@@ -128,20 +127,16 @@ export default async function Page({ params }) {
             dangerouslySetInnerHTML={{ __html: schema }}
           />
         )}
-        <Suspense fallback={null}>
-          <BlogDetailPage
-            initialBlog={blog}
-            initialRecommended={recommendedBlogs}
-          />
-        </Suspense>
+        <BlogDetailPage
+          initialBlog={blog}
+          initialRecommended={recommendedBlogs}
+        />
       </>
     );
   } catch (err) {
     console.error("[slug/page] render error:", err?.message);
     return (
-      <Suspense fallback={null}>
-        <BlogDetailPage initialBlog={null} initialRecommended={[]} />
-      </Suspense>
+      <BlogDetailPage initialBlog={null} initialRecommended={[]} />
     );
   }
 }

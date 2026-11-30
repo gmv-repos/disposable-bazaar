@@ -1,6 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   trailingSlash: true,
+  // Keep static files such as /robots.txt and /sitemap.xml from being
+  // redirected to a trailing-slash route handled by the catch-all page.
+  skipTrailingSlashRedirect: true,
+  productionBrowserSourceMaps: true,
 
   transpilePackages: [
     "@react-google-maps/api",
@@ -64,13 +68,6 @@ const nextConfig = {
             },
           ]
         : []),
-      // No Cache-Control override for /_next/image: Next sets it itself
-      // (minimumCacheTTL above), and a forced header also cached failed
-      // 504 image responses in the browser for a day.
-      {
-        source: "/(.*)",
-        headers: [{ key: "X-Robots-Tag", value: "all" }],
-      },
     ];
   },
 

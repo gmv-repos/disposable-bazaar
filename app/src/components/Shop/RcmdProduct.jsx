@@ -78,7 +78,7 @@ function RcmdProduct({ products, setIsCartModalOpen }) {
         <>
 
             <div className="md:p-20 md:pb-0 py-10  relative">
-                <h3 className='text-center text-4xl md:text-6xl font-bazaar pb-10'>Related Product</h3>
+                <h2 className='text-center text-4xl md:text-6xl font-bazaar pb-10'>Related Product</h2>
 
                 <Slider products={products} handleAddCart={handleAddCart} cartLoader={cartLoader} />
             </div>
@@ -123,18 +123,14 @@ function Slider({ products, handleAddCart, cartLoader }) {
                         <div className="group border border-[#1E7773] bg-[#32303e] p-3 flex flex-col justify-center gap-3 items-start w-full md:w-[250px] lg:w-[350px]   text-white rounded-2xl"
                         // style={{ transition: 'height 0.5s ease, opacity 0.5s ease 0.3s' }}
                         >
-                            <Link href={`/product/${product.slug}`}>
-                                {/* <img src={product.image_path === null ? `${Assets_Url}${product.product_image[0]?.image}` : `${Image_Url}defaultImage.svg`} alt="" className='block w-[350px] h-[350px] group-hover:hidden'
-                                    onError={(e) => {
-                                        e.currentTarget.src = Image_Not_Found; // Path to your dummy image
-                                    }} /> */}
-                                <SafeImage src={product.product_image?.[0]?.image ? `${Assets_Url}${product.product_image[0].image}` : Image_Not_Found} alt={product.name || ""} className='block w-[350px] h-[350px] group-hover:hidden'
+                            <Link href={`/product/${product.slug}`} aria-label={product.name || "View product"}>
+                                <SafeImage src={product.product_image?.[0]?.image ? `${Assets_Url}${product.product_image[0].image}` : Image_Not_Found} alt="" className='block w-full aspect-square object-contain group-hover:hidden'
                                     width={500} height={500} />
-                                <SafeImage src={product.product_image?.[1]?.image ? `${Assets_Url}${product.product_image[1].image}` : Image_Not_Found} alt={product.name || ""} className='hidden w-[350px] h-[350px] group-hover:block'
+                                <SafeImage src={product.product_image?.[1]?.image ? `${Assets_Url}${product.product_image[1].image}` : Image_Not_Found} alt="" className='hidden w-full aspect-square object-contain group-hover:block'
                                     width={500} height={500} />
                             </Link>
-                            <h2 className="font-bold  text-sm md:text-lg ">{product.name}</h2>
-                            <h2 className="font-semibold text-sm md:text-lg">
+                            <h3 className="font-bold  text-sm md:text-lg ">{product.name}</h3>
+                            <p className="font-semibold text-sm md:text-lg">
                                 {product.product_variants && product.product_variants.length > 0 ? (
                                     <>
                                         Rs {parseFloat(product.product_variants[0].price).toFixed(2)} -
@@ -143,7 +139,7 @@ function Slider({ products, handleAddCart, cartLoader }) {
                                 ) : (
                                     <>Rs NaN</>
                                 )}
-                            </h2>
+                            </p>
 
                             <button
                                 className=" duration-500 bg-[#1E7773] font-bazaar p-3 w-full rounded-lg text-xs md:text-lg"
@@ -159,18 +155,21 @@ function Slider({ products, handleAddCart, cartLoader }) {
 
             {/* Custom navigation buttons */}
             <div className="absolute z-10 top-[20rem]  w-full left-0 hidden lg:block">
-                <div
+                <button
+                    type="button"
+                    aria-label="Previous related products"
                     className="custom-prev swiper-button-prev px-4"
                     style={{
-                        backgroundColor: '#1E7773',  // Green background
-                        color: '#FFFFFF',  // White text color
+                        backgroundColor: '#1E7773',
+                        color: '#FFFFFF',
                         borderRadius: '100%',
                         left: '25px',
                         width: '2.5rem',
                     }}
-                >
-                </div>
-                <div
+                />
+                <button
+                    type="button"
+                    aria-label="Next related products"
                     className="custom-next swiper-button-next px-4"
                     style={{
                         backgroundColor: '#1E7773',
@@ -179,9 +178,7 @@ function Slider({ products, handleAddCart, cartLoader }) {
                         right: '25px',
                         width: '2.5rem',
                     }}
-                >
-                </div>
-
+                />
             </div>
 
         </>

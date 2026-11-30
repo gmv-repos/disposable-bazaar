@@ -100,18 +100,21 @@ function CategorySlider({ products }) {
 
             {/* Custom navigation buttons */}
             <div className="absolute z-10 w-full hidden lg:block -mt-20">
-                <div
+                <button
+                    type="button"
+                    aria-label="Previous categories"
                     className="category-slider-prev swiper-button-prev px-4 "
                     style={{
-                        backgroundColor: '#1E7773',  // Green background
-                        color: '#FFFFFF',  // White text color
+                        backgroundColor: '#1E7773',
+                        color: '#FFFFFF',
                         borderRadius: '100%',
                         left: '25px',
                         width: '2.5rem',
                     }}
-                >
-                </div>
-                <div
+                />
+                <button
+                    type="button"
+                    aria-label="Next categories"
                     className="category-slider-next swiper-button-next px-4"
                     style={{
                         backgroundColor: '#1E7773',
@@ -120,8 +123,7 @@ function CategorySlider({ products }) {
                         right: '25px',
                         width: '2.5rem',
                     }}
-                >
-                </div>
+                />
             </div>
         </>
     );

@@ -1,13 +1,11 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import CustomHeroSection from "../../src/components/CustomHeroSection";
 import PriceRange from "../../src/components/Shop/PriceRange";
 import PriceRangeMob from "../../src/components/Shop/PriceRangeMob";
 import { Assets_Url, Image_Not_Found } from "../../src/const";
 import { RiFilter3Line } from "react-icons/ri";
 import { useSearchParams, useParams, useRouter, usePathname } from "next/navigation";
-import axios from "../../src/Utils/axios";
 import { Loader } from "../../src/components/Loader";
 import { useCart } from "../../src/Context/CartContext";
 import { ToastContainer } from "react-toastify";
@@ -33,7 +31,6 @@ export default function CategoryPageClient({ initialData }) {
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [quantity, setQuantity] = useState(1);
 
-  const [grid, setGrid] = useState(3);
   const [loading, setLoading] = useState(!initialData); // no loading if SSR data exists
   const [isCategoriesLoaded, setIsCategoriesLoaded] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
@@ -50,6 +47,7 @@ export default function CategoryPageClient({ initialData }) {
   const [categories, setCategories] = useState([]);
   const [expanded, setExpanded] = useState(false);
   const isFirstMount = React.useRef(true);
+  const skipInitialFetch = React.useRef(Boolean(initialData));
 
   const [filter, setFilter] = useState({
     price_from: 0,
@@ -71,20 +69,6 @@ export default function CategoryPageClient({ initialData }) {
     window.scrollTo({ top: 400, behavior: "smooth" });
   };
 
-  // ─── Resize ───────────────────────────────────────────────────────────────
-  const handleResize = () => {
-    const w = window.innerWidth;
-    if (w < 400) setGrid(1);
-    else if (w < 768) setGrid(2);
-    else setGrid(3);
-  };
-
-  useEffect(() => {
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
   // Sync currentPage when URL changes
   useEffect(() => {
     const page = searchParams.get("product-page");
@@ -100,10 +84,12 @@ export default function CategoryPageClient({ initialData }) {
   useEffect(() => {
     const fetchCategories = async () => {
       try {
-        const response = await axios.public.get("product/category");
-        setCategories(response.data.data);
+        const response = await fetch("/api/categories", { cache: "no-store" });
+        if (!response.ok) throw new Error(`Category request failed: ${response.status}`);
+        const json = await response.json();
+        setCategories(Array.isArray(json?.data) ? json.data : []);
       } catch (error) {
-        console.log(error);
+        console.error(error);
       } finally {
         setIsCategoriesLoaded(true);
       }
@@ -147,18 +133,19 @@ export default function CategoryPageClient({ initialData }) {
         return;
       }
 
-      const response = await axios.public.get("search/product", {
-        params: {
-          price_from: filter.price_from,
-          price_to: filter.price_to,
-          sort_by: filter.sort_by,
-          category_id: cat.id,
-          name: searchTerm,
-        },
-      });
+      const params = new URLSearchParams();
+      params.set("price_from", String(filter.price_from));
+      params.set("price_to", String(filter.price_to));
+      params.set("sort_by", String(filter.sort_by));
+      params.set("category_id", String(cat.id));
+      if (searchTerm) params.set("name", searchTerm);
 
-      setCategory(response.data?.category);
-      setFilteredProduct(response.data?.data || []);
+      const response = await fetch(`/api/products?${params.toString()}`, {
+        cache: "no-store",
+      });
+      if (!response.ok) throw new Error(`Product request failed: ${response.status}`);
+      const json = await response.json();
+      setFilteredProduct(Array.isArray(json?.data) ? json.data : []);
     } catch (err) {
       console.error("API Error:", err);
     } finally {
@@ -175,7 +162,7 @@ export default function CategoryPageClient({ initialData }) {
   }, [searchTermFromURL]);
 
   useEffect(() => {
-    setFilter((prev) => ({ ...prev, slug: category }));
+    setFilter((prev) => (prev.slug === category ? prev : { ...prev, slug: category }));
     if (!isFirstMount.current) goToPage(1);
     isFirstMount.current = false;
   }, [category]);
@@ -183,6 +170,10 @@ export default function CategoryPageClient({ initialData }) {
   // Only re-fetch when filter/search actually changes (not on first mount if SSR data exists)
   useEffect(() => {
     if (!isCategoriesLoaded) return;
+    if (skipInitialFetch.current) {
+      skipInitialFetch.current = false;
+      return;
+    }
     const d = setTimeout(fetchData, 300);
     return () => clearTimeout(d);
   }, [filter, searchTerm, isCategoriesLoaded]);
@@ -242,14 +233,6 @@ export default function CategoryPageClient({ initialData }) {
     <div className="py-2">
       <ToastContainer autoClose={500} />
 
-      <CustomHeroSection
-        heading={Category?.name || "Discover Our Product Range"}
-        heroImage={Category?.hero_banner_image || Category?.image || ""}
-        path="Shop"
-        path2={Category?.name}
-        hideContent={true}
-      />
-
       <div className="lg:px-10 px-0 flex">
         {/* Desktop filter sidebar */}
         <section className="hidden lg:block lg:w-1/5 p-5 text-white">
@@ -270,7 +253,7 @@ export default function CategoryPageClient({ initialData }) {
             <div className="flex flex-col gap-2">
               <div className="flex justify-between">
                 <h1 className="text-4xl font-bazaar">{Category?.name || ""}</h1>
-                <button onClick={() => setIsFilter(true)}>
+                <button onClick={() => setIsFilter(true)} aria-label="Open filters" type="button">
                   <RiFilter3Line className="lg:hidden text-4xl p-2 bg-[#1E7773] rounded-full" />
                 </button>
               </div>
@@ -285,11 +268,7 @@ export default function CategoryPageClient({ initialData }) {
               </div>
             ) : (
               <>
-                <div className={`py-10 grid ${grid === 4 ? "grid-cols-4"
-                  : grid === 3 ? "grid-cols-3"
-                    : grid === 2 ? "grid-cols-2"
-                      : "grid-cols-1"
-                  } gap-4`}>
+                <div className="py-10 grid grid-cols-1 min-[400px]:grid-cols-2 md:grid-cols-3 gap-4">
                   {filteredProduct
                     .slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage)
                     .map((product, index) => (
@@ -410,7 +389,7 @@ export default function CategoryPageClient({ initialData }) {
             </div>
             <button
               onClick={() => setExpanded(!expanded)}
-              className="mt-2 text-white hover:text-[#8E2C62] cursor-pointer text-sm font-bold transition-colors py-2 px-4 bg-green-500 border border-green-600 rounded-md"
+              className="mt-2 text-white hover:text-white cursor-pointer text-sm font-bold transition-colors py-2 px-4 bg-[#1E7773] border border-[#1E7773] rounded-md"
             >
               {expanded ? "Read Less" : "Read More"}
             </button>

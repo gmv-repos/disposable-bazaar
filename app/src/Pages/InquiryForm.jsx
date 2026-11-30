@@ -45,10 +45,17 @@ function InquiryForm({ initialProducts = [] }) {
         if (initialProducts.length > 0) return;
         const fetchData = async () => {
             try {
-                const response = await axios.public.get("search/product");
-                setProductCategory(response.data.data);
+                const response = await fetch("/api/products", {
+                    cache: "no-store",
+                });
+                if (!response.ok) throw new Error(`Product request failed: ${response.status}`);
+                const json = await response.json();
+                const products = Array.isArray(json?.data)
+                    ? json.data.map((product) => ({ id: product.id, name: product.name }))
+                    : [];
+                setProductCategory(products);
             } catch (error) {
-                console.log(error);
+                console.error(error);
             }
         };
         fetchData();
@@ -139,10 +146,11 @@ function InquiryForm({ initialProducts = [] }) {
 
                     {/* Name */}
                     <div className="py-2 flex flex-col w-full">
-                        <label className="font-medium">
+                        <label htmlFor="inquiry_name" className="font-medium">
                             Name <span className="text-red-500">*</span>
                         </label>
                         <input
+                            id="inquiry_name"
                             ref={nameRef}
                             className="p-2 rounded-md px-3 my-2 border border-white bg-transparent text-white"
                             type="text"
@@ -156,10 +164,11 @@ function InquiryForm({ initialProducts = [] }) {
 
                     {/* Company Number */}
                     <div className="py-2 flex flex-col w-full">
-                        <label className="font-medium">
+                        <label htmlFor="company_number" className="font-medium">
                             Company Number <span className="text-red-500">*</span>
                         </label>
                         <input
+                            id="company_number"
                             ref={companyRef}
                             className="p-2 rounded-md px-3 my-2 border border-white bg-transparent text-white"
                             type="number"
@@ -170,10 +179,11 @@ function InquiryForm({ initialProducts = [] }) {
 
                     {/* Contact Number */}
                     <div className="py-2 flex flex-col w-full">
-                        <label className="font-medium">
+                        <label htmlFor="contact_number" className="font-medium">
                             Contact Number <span className="text-red-500">*</span>
                         </label>
                         <input
+                            id="contact_number"
                             ref={contactRef}
                             className="p-2 rounded-md px-3 my-2 border border-white bg-transparent text-white"
                             type="number"
@@ -184,10 +194,11 @@ function InquiryForm({ initialProducts = [] }) {
 
                     {/* Location */}
                     <div className="py-2 flex flex-col w-full">
-                        <label className="font-medium">
+                        <label htmlFor="location" className="font-medium">
                             Location <span className="text-red-500">*</span>
                         </label>
                         <input
+                            id="location"
                             ref={locationRef}
                             className="p-2 rounded-md px-3 my-2 border border-white bg-transparent text-white"
                             type="text"
@@ -198,10 +209,11 @@ function InquiryForm({ initialProducts = [] }) {
 
                     {/* Email */}
                     <div className="py-2 flex flex-col w-full">
-                        <label className="font-medium">
+                        <label htmlFor="inquiry_email" className="font-medium">
                             Email <span className="text-red-500">*</span>
                         </label>
                         <input
+                            id="inquiry_email"
                             ref={emailRef}
                             className="p-2 rounded-md px-3 my-2 border border-white bg-transparent text-white"
                             type="email"
@@ -212,17 +224,22 @@ function InquiryForm({ initialProducts = [] }) {
 
                     {/* Product Dropdown */}
                     <div className="py-2 flex flex-col w-full md:w-80">
-                        <label className="font-medium">
+                        <label htmlFor="product_picker" className="font-medium">
                             Please choose a product <span className="text-red-500">*</span>
                         </label>
 
-                        <div
+                        <button
+                            id="product_picker"
+                            ref={productRef}
+                            type="button"
+                            aria-label={selectedProduct}
+                            aria-expanded={isDropdown}
                             onClick={() => setIsDropdown(!isDropdown)}
-                            className="flex justify-between items-center p-2 rounded-md px-3 my-2 border border-white bg-transparent cursor-pointer"
+                            className="flex justify-between items-center p-2 rounded-md px-3 my-2 border border-white bg-transparent cursor-pointer text-white"
                         >
-                            <p>{selectedProduct}</p>
+                            <span>{selectedProduct}</span>
                             <PiCaretDownThin size={20} />
-                        </div>
+                        </button>
                         {/* 
                         <div
                             ref={productRef}
@@ -250,7 +267,7 @@ function InquiryForm({ initialProducts = [] }) {
 
                     {/* File Upload */}
                     <div className="py-10 flex flex-col w-full">
-                        <label className="font-medium">Upload Your Artwork <span className="text-red-500">*</span></label>
+                        <label htmlFor="logo" className="font-medium">Upload Your Artwork <span className="text-red-500">*</span></label>
                         <div ref={fileRef} className="flex flex-col my-2 relative w-full h-60 items-center justify-center border-2 border-dashed rounded-lg border-gray-300">
                             <button
                                 type="button"

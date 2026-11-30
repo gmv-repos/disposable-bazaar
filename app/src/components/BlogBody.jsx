@@ -155,7 +155,7 @@ const BlogBody = ({ body }) => {
   }, [body]);
 
   return (
-    <div className="mb-8 font-poppins">
+    <div className="blog-body mb-8 font-poppins text-white">
       {parse(sanitized, options)}
     </div>
   );

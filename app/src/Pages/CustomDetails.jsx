@@ -251,7 +251,7 @@ export default function CustomDetails() {
                 </span> / {productDetail.product?.subCategory?.name ? <> <Link href='/'> {productDetail.product?.subCategory.name || ''} </Link> /</> : ""} {productDetail.product?.name || 'Product Name'}</p>
                 {/* <h3 className="py-10 font-bazaar md:text-6xl text-5xl">INQUIRY FORM</h3> */}
             </div>
-            <main className=''>
+            <div className=''>
                 <section className='flex lg:flex-row flex-col gap-8'>
                     {/* Thumbnail Section */}
                     <div className="lg:w-3/5 md:h-[34rem] h-[20rem] flex flex-row md:gap-5 gap-2">
@@ -476,6 +476,7 @@ export default function CustomDetails() {
                                     type="file"
                                     id="upload-image"
                                     name="thumbnail"
+                                    aria-label="Upload your design file"
                                     accept=".pdf,.ai,.cdr,.psd"
                                     className="absolute inset-0 opacity-0 cursor-pointer"
                                     onChange={handleFileChange} // Trigger function when a file is selected
@@ -535,10 +536,10 @@ export default function CustomDetails() {
                 {/* Product Description and Additional Information */}
                 <section className='flex flex-col gap-8 md:py-20 py-5'>
                     <div className="flex flexrow w-full border-b border-[#1E7773] justify-center items-center">
-                        <div className="flex flex-row justify-center md:gap-5 gap-2 items-center">
-                            <h3 onClick={() => setProductTextDetail('Description')} className={`font-bazaar py-2 ${productTextDetail === 'Description' ? ' border-b-2 border-[#1E7773]' : 'text-[#55555F]'} md:text-xl text-xs`}>Product Description </h3>
-                            <h3 onClick={() => setProductTextDetail('Additional information')} className={`font-bazaar py-2 ${productTextDetail === 'Additional information' ? ' border-b-2 border-[#1E7773]' : 'text-[#55555F]'} md:text-xl text-xs`}>Additional information</h3>
-                            <h3 onClick={() => setProductTextDetail('Watch Product Video')} className={`font-bazaar py-2 ${productTextDetail === 'Watch Product Video' ? ' border-b-2 border-[#1E7773]' : 'text-[#55555F]'} md:text-xl text-xs`}>Watch Product Video</h3>
+                        <div className="flex flex-row justify-center md:gap-5 gap-2 items-center" role="tablist" aria-label="Product information">
+                            <button type="button" role="tab" aria-selected={productTextDetail === 'Description'} onClick={() => setProductTextDetail('Description')} className={`font-bazaar py-2 ${productTextDetail === 'Description' ? ' border-b-2 border-[#1E7773]' : 'text-gray-400'} md:text-xl text-xs`}>Product Description</button>
+                            <button type="button" role="tab" aria-selected={productTextDetail === 'Additional information'} onClick={() => setProductTextDetail('Additional information')} className={`font-bazaar py-2 ${productTextDetail === 'Additional information' ? ' border-b-2 border-[#1E7773]' : 'text-gray-400'} md:text-xl text-xs`}>Additional information</button>
+                            <button type="button" role="tab" aria-selected={productTextDetail === 'Watch Product Video'} onClick={() => setProductTextDetail('Watch Product Video')} className={`font-bazaar py-2 ${productTextDetail === 'Watch Product Video' ? ' border-b-2 border-[#1E7773]' : 'text-gray-400'} md:text-xl text-xs`}>Watch Product Video</button>
                         </div>
                     </div>
                     <div>
@@ -607,7 +608,7 @@ export default function CustomDetails() {
                     {/* <Deals /> */}
                 </div>
                 <Review productId={productDetail?.product?.id} />
-            </main>
+            </div>
             {/* Background Image */}
             <Image
                 data-aos="fade-left"

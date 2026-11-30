@@ -143,8 +143,8 @@ function CategorySliderTop({ categories, category, handleCategory }) {
 
       {/* Navigation buttons */}
       <div className="absolute top-1/2 -translate-y-1/2 w-full justify-between px-6 z-10">
-        <div className="custom-prev-top swiper-button-prev mr-32" />
-        <div className="custom-next-top swiper-button-next" />
+        <button type="button" aria-label="Previous category" className="custom-prev-top swiper-button-prev mr-32" />
+        <button type="button" aria-label="Next category" className="custom-next-top swiper-button-next" />
       </div>
     </div>
   );

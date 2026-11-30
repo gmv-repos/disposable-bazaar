@@ -43,9 +43,13 @@ function Review({ productId, setProductReview: setProductReviewProp, productRevi
 
   const refreshReviews = async (pid) => {
     if (!pid) return;
-    const listRes = await axios.public.get(`product_reviews/${pid}/`);
-    if (listRes.data?.status === 'success') {
-      syncProductReview(listRes.data);
+    const response = await fetch(`/api/product-reviews/${pid}/`, {
+      headers: { Accept: "application/json" },
+    });
+    if (!response.ok) return;
+    const data = await response.json();
+    if (data?.status === 'success') {
+      syncProductReview(data);
     }
   };
 
@@ -196,21 +200,27 @@ function Review({ productId, setProductReview: setProductReviewProp, productRevi
       )}
 
       <section>
-        <div className="flex flex-row gap-4">
-          <h3
+        <div className="flex flex-row gap-4" role="tablist" aria-label="Reviews">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={review === 1}
             onClick={() => setReview(1)}
-            className={`text-lg ${review === 1 ? 'border-b-2 border-[#1E7773] text-[#1E7773]' : 'text-[#90909c]'} font-semibold py-2`}
+            className={`text-lg ${review === 1 ? 'border-b-2 border-[#1E7773] text-[#6EE7D7]' : 'text-[#90909c]'} font-semibold py-2`}
           >
             Write a Review
-          </h3>
+          </button>
 
           {Array.isArray(isReview) && isReview.length > 0 && (
-            <h3
+            <button
+              type="button"
+              role="tab"
+              aria-selected={review === 2}
               onClick={() => setReview(2)}
-              className={`text-lg ${review === 2 ? 'border-b-2 border-[#1E7773] text-[#1E7773]' : 'text-[#90909c]'} font-semibold py-2`}
+              className={`text-lg ${review === 2 ? 'border-b-2 border-[#1E7773] text-[#6EE7D7]' : 'text-[#90909c]'} font-semibold py-2`}
             >
               View Review
-            </h3>
+            </button>
           )}
         </div>
 
@@ -270,7 +280,7 @@ function Review({ productId, setProductReview: setProductReviewProp, productRevi
                   <div className="flex flex-col w-fit">
                     <div id="upload" className="flex flex-col relative w-fit h60 p-2 px-3 items-center justify-center border-2 border rounded-lg border-[#1E7773]">
                       <p className="font-bazaar flex flex-row gap-2 pt-1"><TbCameraPlus size={22} /> ADD PHOTOS</p>
-                      <input type="file" id="thumnail" name="thumbnail" accept="image/*" className="absolute inset-0 opacity-0 cursor-pointer" onChange={handleFileChange} />
+                      <input type="file" id="thumnail" name="thumbnail" aria-label="Upload review image" accept="image/*" className="absolute inset-0 opacity-0 cursor-pointer" onChange={handleFileChange} />
                     </div>
                   </div>
                   <button type="submit" className="p-2 px-10 pt-3 cursor-pointer bg-[#1E7773] w-fit lg:text-[15px] font-bazaar text-xs rounded-md" disabled={loading}>

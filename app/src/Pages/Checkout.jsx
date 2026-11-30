@@ -1,8 +1,7 @@
 "use client";
 import Image from 'next/image';
 import ReactDOM from "react-dom";
-// import "leaflet/dist/leadistflet.css";
-// leaflet.css is imported globally in globals.css to avoid Turbopack image path issues
+import "leaflet/dist/leaflet.css";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import L from "leaflet";
 

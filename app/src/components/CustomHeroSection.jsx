@@ -1,8 +1,6 @@
-"use client";
-import React, { useEffect } from "react";
+import React from "react";
 import { Assets_Url, Image_Url } from "../const";
-import Aos from "aos";
-import "aos/dist/aos.css";
+import Image from "next/image";
 import Link from "next/link";
 
 function CustomHeroSection({
@@ -15,10 +13,6 @@ function CustomHeroSection({
     custom,
     hideContent,
 }) {
-    useEffect(() => {
-        Aos.init({ duration: "2000", delay: "0" });
-    }, []);
-
     const backgroundImageUrl = custom === "customization" ? "/images/customization-banner.jpeg" : custom === "shop" ? "/images/shop-all-banner.jpeg" : heroImage
         ? `${Assets_Url}${heroImage}`
         : bgImage
@@ -27,21 +21,28 @@ function CustomHeroSection({
                 : `${Image_Url}${bgImage}`
             : `${Assets_Url}CustomHeroAssets/CustomHeroBgImg.svg`;
 
+    const isWideHero = custom === "shop" || custom === "customization";
+    const isExternalHero = /^https?:\/\//.test(backgroundImageUrl) && !backgroundImageUrl.includes("dbapi.xstoreo.com");
 
     return (
-        <div className={`w-full flex items-center text-black relative 
-    ${custom === "shop" || custom === "customization" ? "h-auto" : "h-[250px] md:h-[500px] overflow-hidden"}
-    ${custom === "customization" || custom === "shop" ? "" : "2xl:h-[500px]"}`}
+        <div className={`w-full flex items-center text-black relative bg-[#20202c]
+    ${isWideHero ? "h-auto" : "h-[250px] md:h-[500px] overflow-hidden"}
+    ${isWideHero ? "" : "2xl:h-[500px]"}`}
 
             style={{
-                backgroundImage: `url('${backgroundImageUrl}')`,
-                backgroundRepeat: "no-repeat",
-                backgroundSize: custom === "shop" || custom === "customization" ? "100% auto" : "cover",
                 marginTop: "90px",
-                backgroundPosition: "center",
-                ...(custom === "shop" || custom === "customization" ? { aspectRatio: "3 / 1" } : {}),
+                ...(isWideHero ? { aspectRatio: "3 / 1" } : {}),
             }}
         >
+            <Image
+                fill
+                priority
+                unoptimized={isExternalHero}
+                src={backgroundImageUrl}
+                alt=""
+                className={isWideHero ? "object-contain object-top" : "object-cover"}
+                sizes="100vw"
+            />
             {/* Dark overlay for text readability — only when content is visible */}
             {!hideContent && <div className="absolute inset-0 bg-black/50" />}
 

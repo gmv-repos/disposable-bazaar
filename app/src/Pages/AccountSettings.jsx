@@ -64,6 +64,7 @@ export const AccountSettings = () => {
       <div className="lg:hidden p-4">
         <button
           onClick={() => setIsSidebarOpen(true)}
+          aria-label="Open account settings menu"
           className="text-white text-xl flex justify-center items-center bg-[#1E7773] p-2 mt-24 rounded-full"
         >
           <RiFilter3Line />
@@ -75,11 +76,11 @@ export const AccountSettings = () => {
         <aside className="hidden md:block w-1/5 h-fit mt-8 pr-6 py-10 border-r border-white">
           <h2 className="text-2xl text-white font-bold mb-10">Account Settings</h2>
           <ul className="space-y-4">
-            <li className={`text-[#1E7773] cursor-pointer ${activePage === 'info' ? 'font-bold' : ''}`} onClick={() => handlePageChange('info')}>Personal Information</li>
-            <li className={`text-[#1E7773] cursor-pointer ${activePage === 'security' ? 'font-bold' : ''}`} onClick={() => handlePageChange('security')}>Security Settings</li>
-            <li className={`text-[#1E7773] cursor-pointer ${activePage === 'track' ? 'font-bold' : ''}`} onClick={() => handlePageChange('track')}>Track Order</li>
-            <li className={`text-[#1E7773] cursor-pointer ${activePage === 'history' ? 'font-bold' : ''}`} onClick={() => handlePageChange('history')}>Order History</li>
-            <li className={`text-[#1E7773] cursor-pointer`} onClick={handleLogout}>Logout</li>
+            <li className={`text-[#6EE7D7] cursor-pointer ${activePage === 'info' ? 'font-bold' : ''}`} onClick={() => handlePageChange('info')}>Personal Information</li>
+            <li className={`text-[#6EE7D7] cursor-pointer ${activePage === 'security' ? 'font-bold' : ''}`} onClick={() => handlePageChange('security')}>Security Settings</li>
+            <li className={`text-[#6EE7D7] cursor-pointer ${activePage === 'track' ? 'font-bold' : ''}`} onClick={() => handlePageChange('track')}>Track Order</li>
+            <li className={`text-[#6EE7D7] cursor-pointer ${activePage === 'history' ? 'font-bold' : ''}`} onClick={() => handlePageChange('history')}>Order History</li>
+            <li className={`text-[#6EE7D7] cursor-pointer`} onClick={handleLogout}>Logout</li>
           </ul>
         </aside>
 

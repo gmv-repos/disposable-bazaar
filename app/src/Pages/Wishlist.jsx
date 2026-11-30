@@ -207,7 +207,7 @@ function Wishlist() {
                     {wishlist.map((item, index) => (
                         <div key={index} className="flex  gap-4 py-8 border-b border-gray-600 justify-center items-center">
                             <div className="flex items-center">
-                                <button className="mr-2 text-white" onClick={() => handleDelete(item.id)}><RxCross2 /></button>
+                                <button aria-label="Remove from wishlist" className="mr-2 text-white" onClick={() => handleDelete(item.id)}><RxCross2 /></button>
                                 <Image src={`${Assets_Url}${item.image_path}`} alt={item.name} className="w-40 h-32 border-2 border-[#1E7773] rounded-xl object-cover" width={500} height={500} />
                             </div>
                             <div className="flex flex-col  gap-2 px4">
@@ -217,7 +217,7 @@ function Wishlist() {
                                         Rs:  {item.variants[0]?.price || 0}
                                         <div className="text-xs text-gray-400">Per Pieces: {item.variants[0]?.price_per_piece || 0}Rs</div>
                                     </div>
-                                    <button className='bg-[#1E7773] w12 text-xl cursor-pointer rounded-lg font-bazaar p1 p-3' onClick={() => handleAddCart(item)}><HiShoppingCart /></button>
+                                    <button aria-label="Add to cart" className='bg-[#1E7773] w12 text-xl cursor-pointer rounded-lg font-bazaar p1 p-3' onClick={() => handleAddCart(item)}><HiShoppingCart /></button>
                                 </div>
                             </div>
                         </div>

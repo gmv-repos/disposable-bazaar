@@ -42,3 +42,9 @@ body {
 .font-30 {
 	font-size: 30px
 }
+
+.blog-body,
+.blog-body * {
+  color: #ffffff !important;
+}
+

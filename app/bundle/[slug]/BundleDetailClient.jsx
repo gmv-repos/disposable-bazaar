@@ -60,7 +60,7 @@ export default function BundleDetailClient({ initialBundle, slug }) {
         </p>
       </div>
 
-      <main>
+      <div>
         <section className="flex lg:flex-row flex-col gap-8">
           {/* Images */}
           <div className="lg:w-3/5 md:h-[34rem] h-[20rem] flex flex-row gap-2">
@@ -147,7 +147,7 @@ export default function BundleDetailClient({ initialBundle, slug }) {
             )}
           </div>
         </section>
-      </main>
+      </div>
 
       {isCartModalOpen && (
         <div

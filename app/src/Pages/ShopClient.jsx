@@ -6,7 +6,6 @@ import { RiFilter3Line } from "react-icons/ri";
 import PriceRangeMob from "../components/Shop/PriceRangeMob";
 import { useParams, useSearchParams, useRouter, usePathname } from "next/navigation";
 import Link from "next/link";
-import axios from "../Utils/axios";
 import { Loader } from "../components/Loader";
 import { useCart } from "../Context/CartContext";
 import { ToastContainer } from "react-toastify";
@@ -24,7 +23,6 @@ export default function ShopClient({ initialProducts = [], initialCategories = [
   const searchTermFromURL = searchParams.get("q");
   const pageFromURL = searchParams.get("product-page");
 
-  const [grid, setGrid] = useState(3);
   const [loading, setLoading] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 12;
@@ -64,7 +62,9 @@ export default function ShopClient({ initialProducts = [], initialCategories = [
 
   const getProductImage = (product) => {
     const imgPath = getProductImagePath(product, true);
-    const original = imgPath ? `${Assets_Url}${imgPath}` : Image_Not_Found;
+    const original = imgPath
+      ? `${Assets_Url}/${String(imgPath).replace(/^\/+/, "")}`
+      : Image_Not_Found;
     const level = imageFailures[original] || 0;
     if (original === Image_Not_Found || level >= 2) {
       return { key: original, src: Image_Not_Found, unoptimized: true };
@@ -100,20 +100,6 @@ export default function ShopClient({ initialProducts = [], initialCategories = [
     window.scrollTo({ top: 450, behavior: "smooth" });
   };
 
-  // ─── Resize ───────────────────────────────────────────────────────────────
-  const handleResize = () => {
-    const w = window.innerWidth;
-    if (w < 400) setGrid(1);
-    else if (w < 768) setGrid(2);
-    else setGrid(3);
-  };
-
-  useEffect(() => {
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
   // ─── Sort ─────────────────────────────────────────────────────────────────
   const sortProducts = (data, sortType) =>
     [...data].sort((a, b) => {
@@ -126,22 +112,24 @@ export default function ShopClient({ initialProducts = [], initialCategories = [
   const fetchData = async () => {
     setLoading(true);
     try {
-      const response = await axios.public.get("search/product", {
-        params: {
-          price_from: filter.price_from,
-          price_to: filter.price_to,
-          sort_by: filter.sort_by,
-          category_id: filter.category_Id,
-          name: searchTerm,
-          search: searchTerm ? true : false,
-        },
-      });
-      let data = response.data?.data || [];
-      console.log(data, "PRODUCT");
-
-      if (!Array.isArray(data) && data?.is_customizeable) {
-        data = data.is_customizeable;
+      const params = new URLSearchParams();
+      params.set("price_from", String(filter.price_from));
+      params.set("price_to", String(filter.price_to));
+      params.set("sort_by", String(filter.sort_by));
+      if (filter.category_Id) {
+        params.set("category_id", String(filter.category_Id));
       }
+      if (searchTerm) {
+        params.set("name", searchTerm);
+        params.set("search", "true");
+      }
+
+      const response = await fetch(`/api/products?${params.toString()}`, {
+        cache: "no-store",
+      });
+      if (!response.ok) throw new Error(`Product request failed: ${response.status}`);
+      const json = await response.json();
+      const data = Array.isArray(json?.data) ? json.data : [];
       setFilteredProduct(sortProducts(data, filter.sort_by));
     } catch (err) {
       console.error("Error fetching products:", err);
@@ -253,7 +241,7 @@ export default function ShopClient({ initialProducts = [], initialCategories = [
               <h1 className="text-4xl font-bazaar">
                 {filter.category_Id ? filteredProduct[0]?.category?.name : "Shop All"}
               </h1>
-              <button onClick={() => setIsFilter(true)}>
+              <button onClick={() => setIsFilter(true)} aria-label="Open filters" type="button">
                 <RiFilter3Line className="lg:hidden block text-4xl rounded-full p-2 bg-[#1E7773]" />
               </button>
             </div>
@@ -270,8 +258,7 @@ export default function ShopClient({ initialProducts = [], initialCategories = [
             </div>
           ) : (
             <>
-              <div className={`py-10 grid ${grid === 4 ? "grid-cols-4" : grid === 3 ? "grid-cols-3" : grid === 2 ? "grid-cols-2" : "grid-cols-1"
-                } gap-4`}>
+              <div className="py-10 grid grid-cols-1 min-[400px]:grid-cols-2 md:grid-cols-3 gap-4">
                 {filteredProduct
                   .slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage)
                   .map((product) => {
@@ -296,7 +283,7 @@ export default function ShopClient({ initialProducts = [], initialCategories = [
                             </div>
                           </Link>
                           {/* Fixed height name — 2 lines max, all cards same height */}
-                          <h4 className="font-semibold xl:text-lg h-[3.5rem] line-clamp-2 overflow-hidden">{product.name}</h4>
+                          <h2 className="font-semibold xl:text-lg h-[3.5rem] line-clamp-2 overflow-hidden">{product.name}</h2>
                           <p className="text-md py-3 font-semibold">
                             {product.product_variants?.length > 0 ? (
                               <>Rs {product.product_variants[0].price} - Rs {product.product_variants[product.product_variants.length - 1].price}</>

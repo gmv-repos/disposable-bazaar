@@ -40,11 +40,11 @@ useEffect(() => {
                     <p className='md:text-5xl text-4xl font-bazaar text-white'>Redefining Disposable Excellence</p>
                     <p className='text-lg text-white'><Link href='/'> Home </Link> / About Us</p>
                 </div>
-                <Image data-aos='fade-left' src={`${Image_Url}CustomHeroAssets/rightCup.svg`} className='absolute hidden md:block -bottom-60 right-0 w-35' alt="" width={200} height={200} />
-                <Image data-aos='fade-down' src={`${Image_Url}CustomHeroAssets/glass.svg`} className='absolute top-6 md:right-36 right-0 w-35' alt="" width={200} height={200} />
-                <Image data-aos='fade-left' src={`${Image_Url}CustomHeroAssets/shopper.svg`} className='absolute md:bottom-16 bottom-8 right-0 w-35' alt="" width={200} height={200} />
-                <Image data-aos='fade-up' src={`${Image_Url}CustomHeroAssets/basket.svg`} className='absolute hidden md:block bottom-16 right-[30rem] w-35' alt="" width={200} height={200} />
-                <Image data-aos='fade-right' src={`${Image_Url}CustomHeroAssets/shoper.svg`} className='absolute hidden md:block -bottom-44 left-24 w-25' alt="" width={200} height={200} />
+                <Image data-aos='fade-left' src={`${Image_Url}CustomHeroAssets/rightCup.svg`} className='absolute hidden md:block -bottom-60 right-0 w-35 h-auto' alt="" width={142} height={209} />
+                <Image data-aos='fade-down' src={`${Image_Url}CustomHeroAssets/glass.svg`} className='absolute top-6 md:right-36 right-0 w-35 h-auto' alt="" width={105} height={101} />
+                <Image data-aos='fade-left' src={`${Image_Url}CustomHeroAssets/shopper.svg`} className='absolute md:bottom-16 bottom-8 right-0 w-35 h-auto' alt="" width={75} height={110} />
+                <Image data-aos='fade-up' src={`${Image_Url}CustomHeroAssets/basket.svg`} className='absolute hidden md:block bottom-16 right-[30rem] w-35 h-auto' alt="" width={94} height={95} />
+                <Image data-aos='fade-right' src={`${Image_Url}CustomHeroAssets/shoper.svg`} className='absolute hidden md:block -bottom-44 left-24 w-25 h-auto' alt="" width={101} height={110} />
             </div>
             <div className='w-full mt-20 text-white'>
                 {/* About Section */}
@@ -75,19 +75,19 @@ useEffect(() => {
 
                     <div className='flex flex-wrap items-start justify-center'>
                         <div className='text-center flex flex-col justify-center items-center m-8 md:mx-12'>
-                            <Image src={`${Image_Url}AboutUs/principle1.png`} alt="" className='h-20 w-20' width={500} height={500} />
+                            <Image src={`${Image_Url}AboutUs/principle1.png`} alt="" className='h-auto w-20' width={87} height={77} />
                             <h3 className='mt-4 text-2xl font-bazaar'>Exceptional Quality</h3>
                             <p className='w-72 text-sm'>High-grade materials ensure durability and reliability.</p>
                         </div>
 
                         <div className='text-center md:mt-40 flex flex-col justify-center items-center m-8 md:mx-12'>
-                            <Image src={`${Image_Url}AboutUs/principle2.png`} alt="" className='h-20 w-20' width={500} height={500} />
+                            <Image src={`${Image_Url}AboutUs/principle2.png`} alt="" className='h-auto w-20' width={94} height={84} />
                             <h3 className='mt-4 text-2xl font-bazaar'>Sustainable Choices</h3>
                             <p className='w-72 text-sm'>Eco-friendly and biodegradable options for responsible use.</p>
                         </div>
 
                         <div className='text-center flex flex-col justify-center items-center m-8 md:mx-12'>
-                            <Image src={`${Image_Url}AboutUs/principle3.png`} alt="" className='h-20 w-20' width={500} height={500} />
+                            <Image src={`${Image_Url}AboutUs/principle3.png`} alt="" className='h-auto w-20' width={88} height={77} />
                             <h3 className='mt-4 text-2xl font-bazaar'>Customer-Centric Service</h3>
                             <p className='w-72 text-sm'>Dedicated support for a seamless shopping experience.</p>
                         </div>

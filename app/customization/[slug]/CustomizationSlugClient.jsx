@@ -369,7 +369,7 @@ export default function CustomizationSlugClient({
                 </span> / {productDetail.product?.subCategory?.name ? <> <Link to='/'> {productDetail.product?.subCategory.name || ''} </Link> /</> : ""} {productDetail.product?.name || 'Product Name'}</p>
                 {/* <h3 className="py-10 font-bazaar md:text-6xl text-5xl">INQUIRY FORM</h3> */}
             </div>
-            <main className=''>
+            <div className=''>
                 <section className='flex lg:flex-row flex-col gap-8'>
                     {/* Thumbnail Section */}
                     <div className="lg:w-3/5 md:h-[34rem] h-[20rem] flex flex-row md:gap-5 gap-2">
@@ -408,6 +408,7 @@ export default function CustomizationSlugClient({
                             {selectedImage && (
                                 <Image
                                     fill
+                                    priority
                                     className="object-cover rounded-lg"
                                     src={`${Assets_Url}${selectedImage}`}
                                     alt={productImages[0]?.image_alt || 'Product Image'}
@@ -424,7 +425,9 @@ export default function CustomizationSlugClient({
 
 
                         <div className="relative w-fit" ref={dropdownRef}>
-                            <h3
+                            <button
+                                type="button"
+                                aria-expanded={brandsOpen}
                                 onClick={() => setBrandsOpen(!brandsOpen)}
                                 className="md:text-xl flex flex-row gap-4 cursor-pointer items-center text-md font-semibold border p-2 rounded-lg px-4"
                             >
@@ -432,7 +435,7 @@ export default function CustomizationSlugClient({
                                 <FaAngleDown
                                     className={`${brandsOpen ? "rotate-180" : ""} duration-300`}
                                 />
-                            </h3>
+                            </button>
 
                             {brandsOpen && (
                                 <div className="absolute top-14 left-0 py-2 overflow-auto rounded-lg z-10 w-75 h-32 bg-white shadow-md border">
@@ -488,7 +491,7 @@ export default function CustomizationSlugClient({
                             ) : (
                                 <span>No variants available</span>
                             )}
-                            <h3 className="text-center text-[13px] ">Printing Side</h3>
+                            <h2 className="text-center text-[13px] ">Printing Side</h2>
                         </div>
                         <form onSubmit={handleSubmit} className='w-3/4 flex flex-col gap-5'>
                             <div className="flex mdflex-row flex-wrap gap-3">
@@ -632,6 +635,7 @@ export default function CustomizationSlugClient({
                                     type="file"
                                     id="upload-image"
                                     name="thumbnail"
+                                    aria-label="Upload your design file"
                                     accept=".pdf,.ai,.cdr,.psd"
                                     className="absolute inset-0 opacity-0 cursor-pointer"
                                     onChange={handleFileChange} // Trigger function when a file is selected
@@ -716,17 +720,17 @@ export default function CustomizationSlugClient({
                 {/* Product Description and Additional Information */}
                 <section className='flex flex-col gap-8 md:py-20 py-5 cursor-pointer'>
                     <div className="flex flexrow w-full border-b border-[#1E7773] justify-center items-center">
-                        <div className="flex flex-row justify-center md:gap-5 gap-2 items-center">
-                            <h3 onClick={() => setProductTextDetail('Description')} className={`font-bazaar py-2 ${productTextDetail === 'Description' ? ' border-b-2 border-[#1E7773]' : 'text-[#55555F]'} md:text-xl text-xs`}>Product Description </h3>
-                            <h3 onClick={() => setProductTextDetail('Additional information')} className={`font-bazaar py-2 ${productTextDetail === 'Additional information' ? ' border-b-2 border-[#1E7773]' : 'text-[#55555F]'} md:text-xl text-xs`}>Additional information</h3>
-                            <h3 onClick={() => setProductTextDetail('Watch Product Video')} className={`font-bazaar py-2 ${productTextDetail === 'Watch Product Video' ? ' border-b-2 border-[#1E7773]' : 'text-[#55555F]'} md:text-xl text-xs`}>Watch Product Video</h3>
+                        <div className="flex flex-row justify-center md:gap-5 gap-2 items-center" role="tablist" aria-label="Product information">
+                            <button type="button" role="tab" aria-selected={productTextDetail === 'Description'} onClick={() => setProductTextDetail('Description')} className={`font-bazaar py-2 ${productTextDetail === 'Description' ? ' border-b-2 border-[#1E7773]' : 'text-gray-400'} md:text-xl text-xs`}>Product Description</button>
+                            <button type="button" role="tab" aria-selected={productTextDetail === 'Additional information'} onClick={() => setProductTextDetail('Additional information')} className={`font-bazaar py-2 ${productTextDetail === 'Additional information' ? ' border-b-2 border-[#1E7773]' : 'text-gray-400'} md:text-xl text-xs`}>Additional information</button>
+                            <button type="button" role="tab" aria-selected={productTextDetail === 'Watch Product Video'} onClick={() => setProductTextDetail('Watch Product Video')} className={`font-bazaar py-2 ${productTextDetail === 'Watch Product Video' ? ' border-b-2 border-[#1E7773]' : 'text-gray-400'} md:text-xl text-xs`}>Watch Product Video</button>
                         </div>
                     </div>
                     <div>
                         {productTextDetail === 'Description' && (
                             <div className="flex flex-col gap-2">
                                 {productDetail.product?.description ? (
-                                    <p
+                                    <div
                                         dangerouslySetInnerHTML={{
                                             __html: productDetail.product.description,
                                         }}
@@ -741,7 +745,7 @@ export default function CustomizationSlugClient({
                         {productTextDetail === 'Additional information' && (
                             <div className="flex flex-col gap-2">
                                 {productDetail.product?.additional_information ? (
-                                    <p
+                                    <div
                                         dangerouslySetInnerHTML={{
                                             __html: productDetail.product.additional_information,
                                         }}
@@ -777,7 +781,7 @@ export default function CustomizationSlugClient({
                     </div>
                 </section>
                 {recomendedProducts.length === 0 ? (
-                    <h3 className='text-center text-4xl py-10 font-bazaar'>No Related Product Found</h3>
+                    <h2 className='text-center text-4xl py-10 font-bazaar'>No Related Product Found</h2>
                 ) : (
                     <>
 
@@ -789,7 +793,7 @@ export default function CustomizationSlugClient({
                     {/* <Deals /> */}
                 </div>
                 <Review productId={productDetail?.product?.id} productReview={initialReviews} />
-            </main>
+            </div>
             {/* Background Image */}
             <Image
             width={500}

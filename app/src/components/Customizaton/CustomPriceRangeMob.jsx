@@ -185,7 +185,8 @@ const CustomPriceRangeMob = ({ onFilter, isFilter, setIsFilter }) => {
                                     max={max}
                                     value={priceFrom}
                                     onChange={handleMinChange}
-                                    className="absolute w-full h-1.5 appearance-none slider-thumb-custom min-thumb"
+                                    aria-label="Minimum price"
+                                    className="absolute w-full h-6 appearance-none slider-thumb-custom min-thumb"
                                     style={{ zIndex: priceFrom > priceTo ? 5 : 3 }}
                                 />
 
@@ -196,7 +197,8 @@ const CustomPriceRangeMob = ({ onFilter, isFilter, setIsFilter }) => {
                                     max={max}
                                     value={priceTo}
                                     onChange={handleMaxChange}
-                                    className="absolute w-full h-1.5 appearance-none slider-thumb-custom max-thumb"
+                                    aria-label="Maximum price"
+                                    className="absolute w-full h-6 appearance-none slider-thumb-custom max-thumb"
                                     style={{ zIndex: priceFrom < priceTo ? 5 : 3 }}
                                 />
 

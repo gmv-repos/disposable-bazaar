@@ -67,7 +67,7 @@ const ReviewSlider = ({ initialReviews = [] }) => {
                     sizes="(max-width: 480px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center text-gray-500 text-sm">
+                  <div className="w-full h-full flex items-center justify-center text-gray-300 text-sm">
                     No Image
                   </div>
                 )}

@@ -1,5 +1,6 @@
 import { resolveCanonical, getCanonicalUrl } from "../lib/getCanonicalUrl";
 import { API_BASE } from "../../constants/constants";
+import { fetchCompactProducts } from "../lib/product-summaries";
 // 🟩 Dynamic Metadata Function for Inquiry Form Page
 export async function generateMetadata() {
   try {
@@ -58,16 +59,8 @@ import InquiryFormClient from "../src/Pages/InquiryForm";
 // export const revalidate = 3600;
 
 async function getProducts() {
-  try {
-    const res = await fetch(`${API_BASE}/search/product`, {
-      next: { revalidate: 3600 },
-    });
-    if (!res.ok) return [];
-    const json = await res.json();
-    return json?.data || [];
-  } catch {
-    return [];
-  }
+  const products = await fetchCompactProducts();
+  return products.map((product) => ({ id: product.id, name: product.name }));
 }
 
 export default async function Page() {

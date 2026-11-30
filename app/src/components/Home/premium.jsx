@@ -27,7 +27,7 @@ function Premium({ initialProducts = [] }) {
 
         <div className="md:p-20 md:pb-0 py-10 relative">
             <div className="flex md:flex-row md:flex-row flex-col justify-start md:gap-10 gap-2 my-16 text-white items-center">
-                <p data-aos='fade-right' className='md:w-1/2 w-11/12 md:text-start text-center font-bazaar md:text-6xl text-4xl text-white'>Plastic Containers</p>
+                <h2 data-aos='fade-right' className='md:w-1/2 w-11/12 md:text-start text-center font-bazaar md:text-6xl text-4xl text-white'>Plastic Containers</h2>
                 <p data-aos='fade-left' className='md:w-1/3 w-11/12 md:text-start text-center md:text-lg text-sm'>Discover our versatile range of high-quality plastic containers. Perfect for all your storage needs, combining style and functionality.</p>
             </div>
             <Image data-aos='fade-left' src={`${IMG_BASE}HomeAssets/PremiumAssets/shoper.svg`} className='absolute hidden md:block top-0 right-0 w-32' alt="" width={500} height={500} />
@@ -61,6 +61,9 @@ function Slider({ initialProducts = [] }) {
     const [isLoading, setIsLoading] = useState(seeded.length === 0);
 
     useEffect(() => {
+        // The server already rendered a compact product seed; avoid downloading
+        // the full upstream catalog again during hydration.
+        if (seeded.length > 0) return;
         let cancelled = false;
         const fetchData = async () => {
             if (seeded.length === 0) setIsLoading(true);
@@ -129,12 +132,12 @@ function Slider({ initialProducts = [] }) {
                                 />
                             </div> */}
                             <div className='flex flex-col items-center justifycenter w-full h-full'>
-                                <Link href={`/product/${product.slug}`}>
+                                <Link href={`/product/${product.slug}`} aria-label={product.name || "View product"}>
                                     <div className="relative p-5 flex justify-center items-center w-[150px] h-[150px] md:w-[250px] md:h-[250px]">
                                         <Image
                                             className=" w-full h-full block group-hover:hidden rounded-xl object-cover"
                                             src={getProductImage(product, 0)}
-                                            alt={product.name || "Product"}
+                                            alt=""
                                             style={{ transition: 'opacity 0.5s ease 0.3s' }}
                                             loading='lazy'
                                             width={500} height={500}
@@ -142,7 +145,7 @@ function Slider({ initialProducts = [] }) {
                                         <Image
                                             className=" w-full h-full hidden group-hover:block rounded-xl object-cover"
                                             src={getProductImage(product, 1) || getProductImage(product, 0)}
-                                            alt={product.name || "Product"}
+                                            alt=""
                                             style={{ transition: 'opacity 0.5s ease 0.3s' }}
                                             loading='lazy'
                                             width={500} height={500}
@@ -150,16 +153,13 @@ function Slider({ initialProducts = [] }) {
                                     </div>
                                 </Link>
                             </div>
-                            <h4 className="font-bold text-center text-sm md:text-lg ">{product.name}</h4>
+                            <h3 className="font-bold text-center text-sm md:text-lg ">{product.name}</h3>
                             <Link
                                 href={`/product/${product.slug}`}
                                 className="transform scale-0 flex justify-center opacity-0 group-hover:opacity-100 group-hover:scale-100 duration-500 bg-[#1E7773] p-3 w-4/5 rounded-xl md:my-4 text-xs md:text-xl"
                                 style={{ transition: 'opacity 0.5s ease, transform 0.5s ease' }}
                             >
-                                <button
-                                >
-                                    SHOP NOW
-                                </button>
+                                SHOP NOW
                             </Link>
                         </div>
                     </SwiperSlide>
@@ -168,7 +168,9 @@ function Slider({ initialProducts = [] }) {
 
             {/* Unique selectors — avoids clash with Categories slider on the same page */}
             <div className="absolute z-10 top-[30rem] w-full left-0 hidden lg:block">
-                <div
+                <button
+                    type="button"
+                    aria-label="Previous plastic container products"
                     className="plastic-slider-prev swiper-button-prev px-4"
                     style={{
                         backgroundColor: '#1E7773',
@@ -178,7 +180,9 @@ function Slider({ initialProducts = [] }) {
                         width: '2.5rem',
                     }}
                 />
-                <div
+                <button
+                    type="button"
+                    aria-label="Next plastic container products"
                     className="plastic-slider-next swiper-button-next px-4"
                     style={{
                         backgroundColor: '#1E7773',

@@ -39,14 +39,18 @@ export default function FooterBottom() {
 
                 {/* Logo Section */}
                 <div className="w-full lg:w-[25%] text-start flex flex-col items-center md:items-start gap-2 text-md">
-                    <Image
-                    
-                        className="cursor-pointer w-44 lg:w-64"
-                        src={`${Image_Url}Logoo.png`}
-                        alt=""
-                        width={500}
-                        height={500}
-                    />
+                    <div
+                        className="relative w-44 lg:w-64"
+                        style={{ aspectRatio: "1600 / 989" }}
+                    >
+                        <Image
+                            className="cursor-pointer object-contain"
+                            src={`${Image_Url}Logoo.png`}
+                            alt="Disposable Bazaar"
+                            fill
+                            sizes="(max-width: 1024px) 176px, 256px"
+                        />
+                    </div>
                     <p className="text-center md:text-start font-[400]">
                         In the vast world of food packaging, the emphasis on sustainability and
                         safety has never been higher. At Disposable Bazaar, we understand the
@@ -80,15 +84,26 @@ export default function FooterBottom() {
                     <ul className="flex flex-col gap-3 md:items-start items-center text-sm">
                         <li className="text-2xl font-light py-2 font-bazaar">Categories</li>
 
-                        {categories.slice(0, 8).map((category) => (
-                            <li
-                                key={category.id}
-                                onClick={handleSearch(category)}
-                                className="cursor-pointer font-[400]"
-                            >
-                                {category.name}
-                            </li>
-                        ))}
+                        {Array.from({ length: 8 }, (_, index) => categories[index] || null).map(
+                            (category, index) =>
+                                category ? (
+                                    <li
+                                        key={category.id}
+                                        onClick={handleSearch(category)}
+                                        className="cursor-pointer font-[400] min-h-[24px] whitespace-nowrap"
+                                    >
+                                        {category.name}
+                                    </li>
+                                ) : (
+                                    <li
+                                        key={`category-placeholder-${index}`}
+                                        aria-hidden="true"
+                                        className="font-[400] min-h-[24px] whitespace-nowrap opacity-0"
+                                    >
+                                        Category placeholder
+                                    </li>
+                                ),
+                        )}
                     </ul>
 
                     {/* Shop Info */}

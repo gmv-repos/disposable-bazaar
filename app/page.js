@@ -1,5 +1,6 @@
 // 🟩 Dynamic Metadata Function
 import { resolveCanonical, getCanonicalUrl } from "./lib/getCanonicalUrl";
+import { fetchHomeProducts } from "./lib/product-summaries";
 import { API_BASE } from "../constants/constants";
 
 export const dynamic = "force-dynamic";
@@ -58,16 +59,10 @@ async function getPageData() {
   }
 }
 
-// Fetch ALL products from plastic category (ID: 28) for the Premium slider — SSR
+// Fetch only the fields the Premium slider renders for SSR.
 async function getPlasticContainersProducts() {
   try {
-    const res = await fetch(
-      `${API_BASE}/search/product?category_id=28&sort_by=1`,
-      { cache: "no-store" },
-    );
-    if (!res.ok) return [];
-    const json = await res.json();
-    return json?.data || [];
+    return await fetchHomeProducts();
   } catch {
     return [];
   }

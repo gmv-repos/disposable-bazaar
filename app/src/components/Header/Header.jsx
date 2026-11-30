@@ -273,8 +273,9 @@ function Header() {
                                 className="cursor-pointer w-32 md:w-40"
                                 src={`${IMG_BASE}DB-Logo-01.jpg`}
                                 alt="Logo"
-                                width={160}
-                                height={40}
+                                width={1600}
+                                height={989}
+                                priority
                             />
                         </Link>
                         {/* <button
@@ -404,6 +405,7 @@ function Header() {
                                 className="w-full pl-80 border-2 border-gray-400 text-zinc-900 rounded-l-lg p-2"
                                 type="text"
                                 placeholder="Search Products.."
+                                aria-label="Search products"
                                 value={searchTerm}
                                 onChange={(e) => setSearchTerm(e.target.value)}
 
@@ -463,7 +465,7 @@ function Header() {
                                             {kraftCategory.name}
                                         </Link>
 
-                                        <span className="text-[11px] font-semibold px-2 py-[2px] rounded bg-red-700 text-white animate-pulse">
+                                        <span className="text-[11px] font-semibold px-2 py-[2px] rounded bg-red-800 text-white animate-pulse">
                                             NEW
                                         </span>
 
@@ -652,6 +654,7 @@ function Header() {
                         className="w-full pl-4 bg-white text-black rounded-l-lg p-2"
                         type="text"
                         placeholder="Search Products.."
+                        aria-label="Search products"
                     />
                     <button className="border rounded-r-lg bg-[#1E7773] p-2 px-4 cursor-pointer text-white text-2xl hover:px-6 duration-300" aria-label="Search">
                         <CiSearch />
@@ -771,7 +774,7 @@ function Header() {
                             >
                                 <span className="flex items-center gap-2">
                                     {kraftCategory.name}
-                                    <span className="text-[11px] font-bold px-2 py-[2px] rounded bg-red-700 text-black animate-pulse">
+                                    <span className="text-[11px] font-bold px-2 py-[2px] rounded bg-red-800 text-white animate-pulse">
                                         NEW
                                     </span>
 

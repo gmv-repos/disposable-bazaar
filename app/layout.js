@@ -4,7 +4,6 @@ import { CartProvider } from "../app/src/Context/CartContext";
 import { WishlistProvider } from "../app/src/Context/WishlistContext";
 import { UserProvider } from "../app/src/Context/UserContext";
 import { BundleProvider } from "../app/src/Context/BundleContext";
-import { GoogleOAuthProvider } from "@react-oauth/google";
 import Header from "../app/src/components/Header/Header";
 import Footer from "../app/src/components/Footer/Footer";
 import { getSiteBaseUrl } from "./lib/getCanonicalUrl";
@@ -24,31 +23,36 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link
-          rel="stylesheet"
-          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-          crossOrigin=""
+        <meta
+          name="description"
+          content="Shop disposable food packaging, containers, cups, and custom printing supplies online at Disposable Bazaar."
         />
       </head>
       <body suppressHydrationWarning>
-        <GoogleOAuthProvider clientId="341574951595-7kmbo799rdp05d4dcjgn0vfkpfsrrs44.apps.googleusercontent.com">
-          <UserProvider>
-            <CartProvider>
-              <BundleProvider>
-                <WishlistProvider>
-                  <Suspense fallback={null}>
-                    <Header />
-                  </Suspense>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[9999] focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-black"
+        >
+          Skip to content
+        </a>
+        <UserProvider>
+          <CartProvider>
+            <BundleProvider>
+              <WishlistProvider>
+                <Suspense fallback={null}>
+                  <Header />
+                </Suspense>
 
-                  {children}
-
+                {/* Keep the footer inside the same boundary as page content so
+                    streaming pages cannot paint the footer at the top first. */}
+                <Suspense fallback={null}>
+                  <main id="main-content">{children}</main>
                   <Footer />
-                </WishlistProvider>
-              </BundleProvider>
-            </CartProvider>
-          </UserProvider>
-        </GoogleOAuthProvider>
+                </Suspense>
+              </WishlistProvider>
+            </BundleProvider>
+          </CartProvider>
+        </UserProvider>
       </body>
     </html>
   );

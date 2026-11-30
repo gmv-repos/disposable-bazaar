@@ -214,6 +214,7 @@ export default function Login() {
                                 className="w-4/5 p-2 rounded-lg bg-transparent border-2 border-[#555]"
                                 type="email"
                                 placeholder="Email"
+                                aria-label="Email"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                             />
@@ -223,6 +224,7 @@ export default function Login() {
                                     className="w-full p-2 rounded-lg bg-transparent border-2 border-[#555]"
                                     type={showPassword ? "text" : "password"}
                                     placeholder="Password"
+                                    aria-label="Password"
                                     value={password}
                                     onChange={(e) =>
                                         setPassword(e.target.value)
@@ -230,7 +232,8 @@ export default function Login() {
                                 />
                                 <button
                                     type="button"
-                                    className="absolute right-3 top-3"
+                                    className="absolute right-2 top-1 flex h-8 w-8 items-center justify-center"
+                                    aria-label={showPassword ? "Hide password" : "Show password"}
                                     onClick={() =>
                                         setShowPassword(!showPassword)
                                     }
@@ -257,24 +260,24 @@ export default function Login() {
                         </form>
                              <Image
                                                     // data-aos="fade-down"
-                                                    className="absolute z-0 top-10 right-0 w-16 hscreen"
+                                                    className="absolute z-0 top-10 right-0 w-16 h-auto"
                                                     src={`${Image_Url}basket.svg`}
-                                                    alt="bgGradient"
-                                                    width={500} height={500}
+                                                    alt=""
+                                                    width={121} height={174}
                                                 />
                                                 <Image
                                                     // data-aos="fade-down"
-                                                    className="absolute z-0 top-30 left-0 w-12 hscreen"
+                                                    className="absolute z-0 top-30 left-0 w-12 h-auto"
                                                     src={`${Image_Url}plate.svg`}
-                                                    alt="bgGradient"
-                                                    width={500} height={500}
+                                                    alt=""
+                                                    width={66} height={105}
                                                 />
                                                 <Image
                                                     // data-aos="fade-down"
-                                                    className="absolute z-0 bottom-0 right-20 w-20 hscreen"
+                                                    className="absolute z-0 bottom-0 right-20 w-20 h-auto"
                                                     src={`${Image_Url}FooterAssets/footerCenterImg.svg`}
-                                                    alt="bgGradient"
-                                                    width={500} height={500}
+                                                    alt=""
+                                                    width={159} height={97}
                                                 />
                     </div>
                     
@@ -298,6 +301,7 @@ export default function Login() {
                                 className="w-4/5 p-2 rounded-lg bg-transparent border-2 border-[#555]"
                                 type="email"
                                 placeholder="Email"
+                                aria-label="Email for password reset"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                             />
@@ -329,6 +333,7 @@ export default function Login() {
                                     <input
                                         key={i}
                                         maxLength={1}
+                                        aria-label={`OTP digit ${i + 1}`}
                                         ref={(el) =>
                                             (otpRefs.current[i] = el)
                                         }
@@ -348,6 +353,7 @@ export default function Login() {
                                 className="w-4/5 p-2 rounded-lg bg-transparent border-2 border-[#555]"
                                 type="password"
                                 placeholder="New Password"
+                                aria-label="New Password"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
                             />
@@ -356,6 +362,7 @@ export default function Login() {
                                 className="w-4/5 p-2 rounded-lg bg-transparent border-2 border-[#555]"
                                 type="password"
                                 placeholder="Confirm Password"
+                                aria-label="Confirm Password"
                                 value={confirmPassword}
                                 onChange={(e) =>
                                     setConfirmPassword(e.target.value)
