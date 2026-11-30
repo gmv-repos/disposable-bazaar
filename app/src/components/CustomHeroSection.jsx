@@ -48,12 +48,17 @@ function CustomHeroSection({
             {/* Left text content */}
             {hideContent ? null : (
                 <div className="md:w-[40%] md:pl-20 pl-10 relative z-10">
-                    <h1 className="md:text-6xl text-5xl font-bazaar text-white">
-                        {heading}
-                    </h1>
-                    <h1 className="md:text-5xl text-4xl font-bazaar text-white">
-                        {title}
-                    </h1>
+                    {heading && (
+                        <h1 className="md:text-6xl text-5xl font-bazaar text-white">
+                            {heading}
+                        </h1>
+                    )}
+                    {/* Optional subtitle: avoid rendering an empty heading when no title is provided. */}
+                    {title && (
+                        <h1 className="md:text-5xl text-4xl font-bazaar text-white">
+                            {title}
+                        </h1>
+                    )}
 
                     {path2 ? (
                         <p className="text-lg text-white">
