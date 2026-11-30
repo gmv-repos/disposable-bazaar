@@ -51,12 +51,20 @@ export default function ShopClient({ initialProducts = [], initialCategories = [
   // 2 = original failed too → show placeholder
   const [imageFailures, setImageFailures] = useState({});
 
+  const getProductImagePath = (product, useHover = false) => {
+    if (product.product_image?.length > 0) {
+      const img =
+        useHover && hoveredProductId === product.id && product.product_image[1]
+          ? product.product_image[1]
+          : product.product_image[0];
+      if (img?.image) return img.image;
+    }
+    return product.image_path || "";
+  };
+
   const getProductImage = (product) => {
-    const img =
-      hoveredProductId === product.id && product.product_image?.[1]
-        ? product.product_image[1]
-        : product.product_image?.[0];
-    const original = img?.image ? `${Assets_Url}${img.image}` : Image_Not_Found;
+    const imgPath = getProductImagePath(product, true);
+    const original = imgPath ? `${Assets_Url}${imgPath}` : Image_Not_Found;
     const level = imageFailures[original] || 0;
     if (original === Image_Not_Found || level >= 2) {
       return { key: original, src: Image_Not_Found, unoptimized: true };
@@ -129,6 +137,8 @@ export default function ShopClient({ initialProducts = [], initialCategories = [
         },
       });
       let data = response.data?.data || [];
+      console.log(data, "PRODUCT");
+
       if (!Array.isArray(data) && data?.is_customizeable) {
         data = data.is_customizeable;
       }
@@ -199,7 +209,7 @@ export default function ShopClient({ initialProducts = [], initialCategories = [
     const product_total = (price_per_piece * total_pieces).toFixed(2);
     addToCart(
       product.id, product.name, product_quantity, pack_size, total_pieces,
-      price_per_piece, product.product_image?.[0]?.image ?? "",
+      price_per_piece, getProductImagePath(product),
       product_total, product.product_variants
     );
     setIsCartModalOpen(true);
