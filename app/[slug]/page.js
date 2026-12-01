@@ -2,9 +2,11 @@
 // Blog detail — crawler-safe SSR. Never throws 500.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import Image from "next/image";
 import BlogDetailPage from "./BlogDetailPage";
 import { resolveCanonical } from "../lib/getCanonicalUrl";
 import { fetchJson } from "../lib/fetchWithTimeout";
+import { Assets_Url, Image_Url } from "../src/const";
 import { API_BASE, API_Image_BASE } from "../../constants/constants";
 
 export const dynamic = "force-dynamic";
@@ -119,6 +121,33 @@ export default async function Page({ params }) {
       schema = null;
     }
 
+    const coverImageUrl = blog?.main_image
+      ? `${Assets_Url}${String(blog.main_image).replace(/^\/+/, "")}`.replace(/\/+$/, "")
+      : `${Image_Url}BlogsSection/BlogCover.svg`;
+    const hero = blog ? (
+      <div
+        className="flex items-end relative min-h-[250px] sm:min-h-[350px] md:min-h-[450px] lg:min-h-[550px] text-white w-full bg-[#20202c]"
+        style={{ width: "100%", height: "25rem" }}
+      >
+        <Image
+          fill
+          priority
+          src={coverImageUrl}
+          alt=""
+          className="object-cover"
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-black/55" />
+        <div className="px-4 sm:px-6 md:px-10 lg:pl-32 lg:pb-24 pb-12 relative z-10 w-full">
+          <div className="flex gap-2 flex-wrap text-sm sm:text-base">
+            <p>Categories: {blog.category} -</p>
+            <p>{blog.date}</p>
+          </div>
+          <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl lg:w-2/3 w-full">{blog.title}</h1>
+        </div>
+      </div>
+    ) : null;
+
     return (
       <>
         {schema && (
@@ -130,6 +159,7 @@ export default async function Page({ params }) {
         <BlogDetailPage
           initialBlog={blog}
           initialRecommended={recommendedBlogs}
+          hero={hero}
         />
       </>
     );

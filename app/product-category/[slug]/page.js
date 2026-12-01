@@ -144,6 +144,13 @@ export default async function Page({ params }) {
             dangerouslySetInnerHTML={{ __html: schema }}
           />
         )}
+        <CustomHeroSection
+          heading={category?.name || cat?.name || "Discover Our Product Range"}
+          heroImage={category?.hero_banner_image || category?.image || cat?.hero_banner_image || cat?.image || ""}
+          path="Shop"
+          path2={category?.name || cat?.name}
+          hideContent={true}
+        />
         <CategoryPageClient
           initialData={cat ? { products, category } : null}
         />

@@ -12,7 +12,7 @@ import { FaFacebookF, FaInstagram, FaTiktok, FaYoutube } from 'react-icons/fa';
 import BlogBody from '../src/components/BlogBody';
 import { API_BASE } from '../../constants/constants';
 
-const BlogDetail = ({ initialBlog = null, initialRecommended = [] }) => {
+const BlogDetail = ({ initialBlog = null, initialRecommended = [], hero = null }) => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [categories, setCategories] = useState([]);
   const [blog, setBlog] = useState(initialBlog);
@@ -113,7 +113,7 @@ const BlogDetail = ({ initialBlog = null, initialRecommended = [] }) => {
   return (
     <div className='bg-[#20202C] w-full overflow-x-hidden'>
       {/* Blog Cover */}
-      {blog && (
+      {blog && (hero || (
         <div
           className="flex items-end relative min-h-[250px] sm:min-h-[350px] md:min-h-[450px] lg:min-h-[550px] text-white w-full bg-[#20202c]"
           style={{ width: '100%', height: '25rem' }}
@@ -135,7 +135,7 @@ const BlogDetail = ({ initialBlog = null, initialRecommended = [] }) => {
             <h1 className='text-xl sm:text-2xl md:text-3xl lg:text-4xl lg:w-2/3 w-full'>{blog.title}</h1>
           </div>
         </div>
-      )}
+      ))}
 
       {/* Main Content */}
       <div className='w-full mt-8 md:mt-16 overflow-x-hidden'>
