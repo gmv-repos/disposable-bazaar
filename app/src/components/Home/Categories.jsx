@@ -63,8 +63,12 @@ function Categories() {
     try {
       const response = await axios.public.get(`home/category/${categoryId}/product`);
       const allProducts = response.data.data || [];
-      // Filter strictly by category_id
-      const filtered = allProducts.filter((p) => p.category_id === categoryId);
+      // Filter by category_id or multi-category category_ids
+      const filtered = allProducts.filter(
+        (p) =>
+          p.category_id === categoryId ||
+          (Array.isArray(p.category_ids) && p.category_ids.includes(categoryId))
+      );
       setCategoryList(filtered.length > 0 ? filtered : allProducts);
     } catch (error) {
       console.log(error);
@@ -143,8 +147,8 @@ function CategorySliderTop({ categories, category, handleCategory }) {
 
       {/* Navigation buttons */}
       <div className="absolute top-1/2 -translate-y-1/2 w-full justify-between px-6 z-10">
-        <button type="button" aria-label="Previous category" className="custom-prev-top swiper-button-prev mr-32" />
-        <button type="button" aria-label="Next category" className="custom-next-top swiper-button-next" />
+        <div className="custom-prev-top swiper-button-prev mr-32" />
+        <div className="custom-next-top swiper-button-next" />
       </div>
     </div>
   );
