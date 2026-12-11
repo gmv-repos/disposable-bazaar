@@ -159,7 +159,9 @@ export default async function Page({ params }) {
   } catch (err) {
     console.error("[category/page] render error:", err?.message);
     return (
-      <CategoryPageClient initialData={null} />
+      <div className="below-header">
+        <CategoryPageClient initialData={null} />
+      </div>
     );
   }
 }

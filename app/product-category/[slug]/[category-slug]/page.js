@@ -125,19 +125,24 @@ export default async function Page({ params }) {
             dangerouslySetInnerHTML={{ __html: schema }}
           />
         )}
-        <Suspense fallback={null}>
-          <CategoryPageClient
-            initialData={cat ? { products, category } : null}
-          />
-        </Suspense>
+        {/* No hero banner here (sub-categories have none), so clear the fixed header */}
+        <div className="below-header">
+          <Suspense fallback={null}>
+            <CategoryPageClient
+              initialData={cat ? { products, category } : null}
+            />
+          </Suspense>
+        </div>
       </>
     );
   } catch (err) {
     console.error("[sub-category/page] render error:", err?.message);
     return (
-      <Suspense fallback={null}>
-        <CategoryPageClient initialData={null} />
-      </Suspense>
+      <div className="below-header">
+        <Suspense fallback={null}>
+          <CategoryPageClient initialData={null} />
+        </Suspense>
+      </div>
     );
   }
 }

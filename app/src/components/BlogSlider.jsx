@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect } from 'react';
-import { Assets_Url, Image_Url } from '../const';
+import { Assets_Url, assetUrl, Image_Url } from '../const';
 import Aos from 'aos';
 import 'aos/dist/aos.css';
 
@@ -50,7 +50,7 @@ function BlogSlider({ blogsCategories }) {
                     <SwiperSlide key={index}>
                          <Link href={`/${data.slug}`}>
                         <div data-aos='fade-up' className="flex flex-col gap-2 py-4 justify-center items-start">
-                            <Image className='rounded-xl w-full h-full' src={`${Assets_Url}${data.image}`} alt={data.title} width={500} height={500} />
+                            <Image className='rounded-xl w-full h-full' src={`${assetUrl(data.image)}`} alt={data.title} width={500} height={500} />
                             <p className='md:text-md text-sm text-start text-[#898989] '>
                                 {data.product_category.name} | {data.date}
                             </p>

@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import { FiX, FiPlus, FiMinus } from "react-icons/fi";
-import { Assets_Url, Image_Url } from "../../const";
+import { Assets_Url, assetUrl, Image_Url } from "../../const";
 import { useCart } from "../../Context/CartContext";
 import { useBundle } from "../Context/BundleContext";
 import Image from "next/image";
@@ -30,7 +30,7 @@ export const BundleModal = () => {
                                 className="flex justify-around items-center mb-4 border-t pt-4 border-[#D9D9D9] mr-4"
                             >
                                 <Image
-                                    src={`${Assets_Url}${item.product_img}`}
+                                    src={`${assetUrl(item.product_img)}`}
                                     alt={item.product_name}
                                     className="w-16 h-16 object-cover rounded"
                                 />

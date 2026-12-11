@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Assets_Url, Image_Url, Profile_Assets_Url } from "../../const";
 import { LuFacebook } from "react-icons/lu";
 import { FaInstagram, FaLinkedinIn } from "react-icons/fa";
@@ -162,6 +162,24 @@ function Header() {
         return () => document.removeEventListener("mousedown", handleClickOutside);
     }, []);
 
+    // Publish the real header height as --header-height (used by .below-header).
+    // Callback ref, so we always measure the element actually on screen; a 0
+    // height (not laid out yet) is ignored so the CSS fallback stays in place.
+    const headerResizeObserver = useRef(null);
+    const headerRef = useCallback((node) => {
+        headerResizeObserver.current?.disconnect();
+        headerResizeObserver.current = null;
+        if (!node || typeof ResizeObserver === "undefined") return;
+        const update = () => {
+            if (node.offsetHeight > 0) {
+                document.documentElement.style.setProperty("--header-height", `${node.offsetHeight}px`);
+            }
+        };
+        update();
+        headerResizeObserver.current = new ResizeObserver(update);
+        headerResizeObserver.current.observe(node);
+    }, []);
+
     // Hide header on scroll
     useEffect(() => {
         const header = document.getElementById("header");
@@ -183,7 +201,7 @@ function Header() {
     }, []);
 
     return (
-        <div id="header" className="fixed z-50 w-full flex flex-col ">
+        <div id="header" ref={headerRef} className="fixed top-0 left-0 z-50 w-full flex flex-col ">
             <div className="bg-[#1E7773] md:px-20 w-full">
                 <div className="flex flex-row lg:justify-between justify-center">
                     <ul className="lg:flex hidden  flex-row gap-1 text-sm cursor-pointer">

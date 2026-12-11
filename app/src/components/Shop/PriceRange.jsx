@@ -100,7 +100,8 @@ const PriceRange = ({ onFilter, isCategoryShown, initialCategories = [] }) => {
 
     return (
         <div className="py-4 w-full flex flex-col gap-2 text-white rounded-lg">
-            <form>
+            {/* preventDefault: Enter in the search box must not reload the page */}
+            <form onSubmit={(e) => e.preventDefault()}>
                 <div>
                     <p className='text-4xl'>Filter</p>
                     <p className="text-[#9F9F9F] text-xl font-bazaar mt-4">Price</p>

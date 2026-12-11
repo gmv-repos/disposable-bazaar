@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import PriceRange from "../../src/components/Shop/PriceRange";
 import PriceRangeMob from "../../src/components/Shop/PriceRangeMob";
-import { Assets_Url, Image_Not_Found } from "../../src/const";
+import { Assets_Url, assetUrl, Image_Not_Found } from "../../src/const";
 import { RiFilter3Line } from "react-icons/ri";
 import { useSearchParams, useParams, useRouter, usePathname } from "next/navigation";
 import { Loader } from "../../src/components/Loader";
@@ -14,7 +14,6 @@ import CartModal from "../../src/components/cart/CartModal";
 import { FiX } from "react-icons/fi";
 import Link from "next/link";
 import DecodeTextEditor from "../../src/components/DecodeTextEditor";
-import Image from "next/image";
 import SafeImage from "../../src/components/SafeImage";
 
 // initialData is passed from the Server Component (SSR pre-fetch)
@@ -56,7 +55,7 @@ export default function CategoryPageClient({ initialData }) {
     slug: category,
   });
   // ─── URL update — ?product-page=2 format, no remount ────────────────────
-  const goToPage = (newPage) => {
+  const goToPage = (newPage, { scroll = true } = {}) => {
     setCurrentPage(newPage);
     const params = new URLSearchParams(window.location.search);
     if (newPage <= 1) {
@@ -66,7 +65,7 @@ export default function CategoryPageClient({ initialData }) {
     }
     const newUrl = `${pathname}${params.toString() ? "?" + params.toString() : ""}`;
     window.history.pushState({ ...window.history.state, as: newUrl, url: newUrl }, "", newUrl);
-    window.scrollTo({ top: 400, behavior: "smooth" });
+    if (scroll) window.scrollTo({ top: 400, behavior: "smooth" });
   };
 
   // Sync currentPage when URL changes
@@ -74,11 +73,6 @@ export default function CategoryPageClient({ initialData }) {
     const page = searchParams.get("product-page");
     setCurrentPage(page ? parseInt(page) : 1);
   }, [searchParams]);
-
-  // ─── Scroll on slug change ────────────────────────────────────────────────
-  useEffect(() => {
-    window.scrollTo(0, 400);
-  }, [category]);
 
   // ─── Fetch categories list (needed for filter re-fetches) ─────────────────
   useEffect(() => {
@@ -145,7 +139,13 @@ export default function CategoryPageClient({ initialData }) {
       });
       if (!response.ok) throw new Error(`Product request failed: ${response.status}`);
       const json = await response.json();
-      setFilteredProduct(Array.isArray(json?.data) ? json.data : []);
+      const list = Array.isArray(json?.data) ? json.data : [];
+      // Sort here too (same as ShopClient) — don't rely on the API honouring sort_by
+      const sorted = [...list].sort((a, b) => {
+        const cmp = String(a.name || "").localeCompare(String(b.name || ""));
+        return filter.sort_by === 2 ? -cmp : filter.sort_by === 1 ? cmp : 0;
+      });
+      setFilteredProduct(sorted);
     } catch (err) {
       console.error("API Error:", err);
     } finally {
@@ -157,13 +157,14 @@ export default function CategoryPageClient({ initialData }) {
     const newSearch = searchTermFromURL || "";
     if (newSearch !== searchTerm) {
       setSearchTerm(newSearch);
-      if (!isFirstMount.current) goToPage(1);
+      if (!isFirstMount.current) goToPage(1, { scroll: false });
     }
   }, [searchTermFromURL]);
 
   useEffect(() => {
     setFilter((prev) => (prev.slug === category ? prev : { ...prev, slug: category }));
-    if (!isFirstMount.current) goToPage(1);
+    // New category → page 1, but keep the scroll at the top (no jump to products)
+    if (!isFirstMount.current) goToPage(1, { scroll: false });
     isFirstMount.current = false;
   }, [category]);
 
@@ -227,8 +228,9 @@ export default function CategoryPageClient({ initialData }) {
     return [1, "...", currentPage - 1, currentPage, currentPage + 1, "...", totalPages];
   };
 
-  if (loading) return <Loader />;
-
+  // Note: no early `return <Loader />` here — that unmounted the filter sidebar
+  // on every filter change, resetting its values. The loader is shown only in
+  // the product area below.
   return (
     <div className="py-2">
       <ToastContainer autoClose={500} />
@@ -262,7 +264,9 @@ export default function CategoryPageClient({ initialData }) {
               </p>
             </div>
 
-            {filteredProduct.length === 0 ? (
+            {loading ? (
+              <div className="flex justify-center py-10"><Loader /></div>
+            ) : filteredProduct.length === 0 ? (
               <div className="flex justify-center h-[34rem] items-center">
                 <h2 className="text-4xl font-bazaar">No products found</h2>
               </div>
@@ -275,16 +279,16 @@ export default function CategoryPageClient({ initialData }) {
                       <div key={index} className="w-full">
                         <div className="p-2 bg-gradient-to-l from-[#403E4A] to-[#32303E] rounded-2xl border border-[#1E7773] group">
                           <Link href={`/product/${product.slug}`} className="block p-5">
-                            <Image
+                            <SafeImage
                               className="w-full h-[200px] rounded-xl group-hover:hidden object-cover"
-                              src={product.product_image?.[0]?.image ? `${Assets_Url}${product.product_image[0].image}` : Image_Not_Found}
+                              src={assetUrl(product.product_image?.[0]?.image)}
                               alt={product.name || "Product Image"}
                               width={500}
                               height={500}
                             />
-                            <Image
+                            <SafeImage
                               className="w-full h-[200px] hidden group-hover:block rounded-xl object-cover"
-                              src={product.product_image?.[1]?.image ? `${Assets_Url}${product.product_image[1].image}` : Image_Not_Found}
+                              src={assetUrl(product.product_image?.[1]?.image)}
                               alt={product.name || "Product Image"}
                               width={500}
                               height={500}
@@ -375,7 +379,7 @@ export default function CategoryPageClient({ initialData }) {
         <div className="flex flex-wrap justify-start gap-4 w-full p-5 items-start md:px-24">
           <div>
             <SafeImage
-              src={Category?.image ? `${Assets_Url}${Category.image}` : Image_Not_Found}
+              src={Category?.image ? `${Assets_Url}${Category.image.startsWith("/") ? Category.image : `/${Category.image}`}` : Image_Not_Found}
               alt={Category?.name || "Category Image"}
               className="w-96 h-96 object-contain rounded-lg"
               width={500}

@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { Image_Url, Assets_Url } from '../src/const';
+import { Image_Url, Assets_Url, assetUrl } from '../src/const';
 import { RiFilter3Line } from 'react-icons/ri';
 import { RxCross2 } from 'react-icons/rx';
 import BlogSlider from '../src/components/BlogSlider';
@@ -108,7 +108,7 @@ const BlogDetail = ({ initialBlog = null, initialRecommended = [], hero = null }
   }
 
   const coverImageUrl = blog?.main_image
-    ? `${Assets_Url}${blog.main_image}`.replace(/\/+$/, '')
+    ? `${assetUrl(blog.main_image)}`.replace(/\/+$/, '')
     : `${Image_Url}BlogsSection/BlogCover.svg`;
   return (
     <div className='bg-[#20202C] w-full overflow-x-hidden'>

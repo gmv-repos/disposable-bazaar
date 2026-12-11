@@ -124,9 +124,9 @@ function Slider({ products, handleAddCart, cartLoader }) {
                         // style={{ transition: 'height 0.5s ease, opacity 0.5s ease 0.3s' }}
                         >
                             <Link href={`/product/${product.slug}`} aria-label={product.name || "View product"}>
-                                <SafeImage src={product.product_image?.[0]?.image ? `${Assets_Url}${product.product_image[0].image}` : Image_Not_Found} alt="" className='block w-full aspect-square object-contain group-hover:hidden'
+                                <SafeImage src={product.product_image?.[0]?.image ? `${Assets_Url}${product.product_image[0].image.startsWith("/") ? product.product_image[0].image : `/${product.product_image[0].image}`}` : Image_Not_Found} alt="" className='block w-full aspect-square object-contain group-hover:hidden'
                                     width={500} height={500} />
-                                <SafeImage src={product.product_image?.[1]?.image ? `${Assets_Url}${product.product_image[1].image}` : Image_Not_Found} alt="" className='hidden w-full aspect-square object-contain group-hover:block'
+                                <SafeImage src={product.product_image?.[1]?.image ? `${Assets_Url}${product.product_image[1].image.startsWith("/") ? product.product_image[1].image : `/${product.product_image[1].image}`}` : Image_Not_Found} alt="" className='hidden w-full aspect-square object-contain group-hover:block'
                                     width={500} height={500} />
                             </Link>
                             <h3 className="font-bold  text-sm md:text-lg ">{product.name}</h3>

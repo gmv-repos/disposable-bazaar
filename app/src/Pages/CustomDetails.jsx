@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from 'react';
-import { Assets_Url, Image_Url } from '../const';
+import { Assets_Url, assetUrl, Image_Url } from '../const';
 import axios from '../Utils/axios';
 import './Pages.css';
 import { FaAngleDown, FaCircle, FaWhatsapp } from 'react-icons/fa';
@@ -274,7 +274,7 @@ export default function CustomDetails() {
                                         <Image
                                             className="w-full h-full bg-[#32303e] rounded-xl border-2 border-[#1E7773] object-cover cursor-pointer"
                                             // If the prod.image array is empty, use the default image; otherwise, use the first image in the array
-                                            src={`${Assets_Url}${prod.image}`}
+                                            src={`${assetUrl(prod.image)}`}
                                             alt={prod?.image_alt || 'Product Image'}
                                             width={500}
                                             height={500}
@@ -290,7 +290,7 @@ export default function CustomDetails() {
                             {selectedImage && (
                                 <Image
                                     className="w-full h-full object-cover rounded-lg"
-                                    src={`${Assets_Url}${selectedImage}`} // Show selected image
+                                    src={`${assetUrl(selectedImage)}`} // Show selected image
                                     alt={productImages[0]?.image_alt || 'Product Image'}
                                     width={500}
                                     height={500}

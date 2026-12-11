@@ -17,6 +17,20 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  /* Height of the fixed #header. These are server-render fallbacks; Header.jsx
+     overwrites the value with the measured height once it mounts. */
+  --header-height: 123px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-height: 144px;
+  }
+}
+
+/* For pages without a hero banner: keeps content out from under the fixed header. */
+.below-header {
+  padding-top: var(--header-height);
 }
 
 @theme inline {

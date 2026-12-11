@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { IoCheckmark } from 'react-icons/io5';
 import axios from '../Utils/axios';
 import { Loader } from '../components/Loader';
-import { Assets_Url, Image_Url } from '../const';
+import { Assets_Url, assetUrl, Image_Url } from '../const';
 
 export const OrderTrack = () => {
   const [orderId, setOrderId] = useState("");
@@ -162,7 +162,7 @@ export const OrderTrack = () => {
                               className="w-full h-full rounded-xl object-cover"
                               src={
                                 item.product?.image_path
-                                  ? `${Assets_Url}${item.product?.image_path}`
+                                  ? `${assetUrl(item.product?.image_path)}`
                                   : `${Image_Url}defaultImage.svg`
                               }
                               alt={item.product?.name || 'Product Image'}

@@ -59,7 +59,7 @@ function CategorySlider({ products }) {
                                     <div className=" flex justify-center items-center w-[150px] h-[150px] md:w-[250px] md:h-[250px]">
                                         <SafeImage
                                             className="w-full h-full block group-hover:hidden rounded-xl object-cover"
-                                            src={data.product_image[0]?.image ? `${Assets_Url}${data.product_image[0].image}` : Image_Not_Found}
+                                            src={data.product_image[0]?.image ? `${Assets_Url}${data.product_image[0].image.startsWith("/") ? data.product_image[0].image : `/${data.product_image[0].image}`}` : Image_Not_Found}
                                             alt={data.name}
                                             style={{ transition: 'opacity 0.5s ease 0.3s' }}
                                             loading='lazy'
@@ -69,7 +69,7 @@ function CategorySlider({ products }) {
                                         {data.product_image[1]?.image && (
                                             <SafeImage
                                                 className="w-full h-full hidden group-hover:block rounded-xl object-cover"
-                                                src={`${Assets_Url}${data.product_image[1].image}`}
+                                                src={`${Assets_Url}${data.product_image[1].image.startsWith("/") ? data.product_image[1].image : `/${data.product_image[1].image}`}`}
                                                 alt={data.name}
                                                 style={{ transition: 'opacity 0.5s ease 0.3s' }}
                                                 loading='lazy'

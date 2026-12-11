@@ -325,7 +325,7 @@ export default function Customization() {
                                 className="w-full h-full block group-hover:hidden rounded-xl object-cover"
                                 src={
                                   product.product_image?.[0]?.image
-                                    ? `${Assets_Url}${product.product_image[0].image}`
+                                    ? `${Assets_Url}${product.product_image[0].image.startsWith("/") ? product.product_image[0].image : `/${product.product_image[0].image}`}`
                                     : Image_Not_Found
                                 }
                                 alt={product.name || "Product Image"}
@@ -337,7 +337,7 @@ export default function Customization() {
                                 className="w-full h-full hidden group-hover:block rounded-xl object-cover"
                                 src={
                                   product.product_image?.[1]?.image
-                                    ? `${Assets_Url}${product.product_image[1].image}`
+                                    ? `${Assets_Url}${product.product_image[1].image.startsWith("/") ? product.product_image[1].image : `/${product.product_image[1].image}`}`
                                     : Image_Not_Found
                                 }
                                 alt={product.name || "Product Image"}

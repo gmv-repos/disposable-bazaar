@@ -6,7 +6,7 @@ import Image from "next/image";
 import BlogDetailPage from "./BlogDetailPage";
 import { resolveCanonical } from "../lib/getCanonicalUrl";
 import { fetchJson } from "../lib/fetchWithTimeout";
-import { Assets_Url, Image_Url } from "../src/const";
+import { Assets_Url, assetUrl, Image_Url } from "../src/const";
 import { API_BASE, API_Image_BASE } from "../../constants/constants";
 
 export const dynamic = "force-dynamic";
@@ -122,7 +122,7 @@ export default async function Page({ params }) {
     }
 
     const coverImageUrl = blog?.main_image
-      ? `${Assets_Url}${String(blog.main_image).replace(/^\/+/, "")}`.replace(/\/+$/, "")
+      ? `${assetUrl(String(blog.main_image).replace(/^\/+/, ""))}`.replace(/\/+$/, "")
       : `${Image_Url}BlogsSection/BlogCover.svg`;
     const hero = blog ? (
       <div

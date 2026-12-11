@@ -158,7 +158,7 @@ function BundleShop() {
                           <div className="relative p-5 flex flex-col justify-center items-center max">
                             <SafeImage
                               className="w-full h-[243px] block rounded-xl object-cover"
-                              src={product.main_image ? `${Assets_Url}${product.main_image}` : Image_Not_Found}
+                              src={product.main_image ? `${Assets_Url}${product.main_image.startsWith("/") ? product.main_image : `/${product.main_image}`}` : Image_Not_Found}
                               alt={product.name || "Product Image"}
                               style={{ transition: "opacity 0.5s ease 0.3s" }}
                               loading="lazy"

@@ -2,7 +2,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import CustomHeroSection from "../components/CustomHeroSection";
 import PriceRange from "../components/Shop/PriceRange";
-import { Assets_Url, Image_Not_Found, Image_Url } from "../const";
+import { Assets_Url, assetUrl, Image_Not_Found, Image_Url } from "../const";
 import { RiFilter3Line } from "react-icons/ri";
 import PriceRangeMob from "../components/Shop/PriceRangeMob";
 import { useParams, useSearchParams, useRouter, usePathname } from "next/navigation";
@@ -300,7 +300,7 @@ function Shop() {
                               className="w-full rounded-xl object-cover"
                               src={
                                 product.product_image
-                                  ? `${Assets_Url}${product.product_image[0]?.image}`
+                                  ? `${assetUrl(product.product_image[0]?.image)}`
                                   : `${Image_Url}defaultImage.svg`
                               }
                               alt={product.product_image[0]?.image_alt || "Product Image"}
@@ -310,9 +310,9 @@ function Shop() {
                               className="w-full rounded-xl h-[200px] object-cover transition-all duration-300"
                               src={
                                 hoveredProductId === product.id && product.product_image?.[1]
-                                  ? `${Assets_Url}${product.product_image[1]?.image}`
+                                  ? `${Assets_Url}${product.product_image[1]?.image?.startsWith("/") ? product.product_image[1]?.image : `/${product.product_image[1]?.image}`}`
                                   : product.product_image?.[0]
-                                    ? `${Assets_Url}${product.product_image[0]?.image}`
+                                    ? `${Assets_Url}${product.product_image[0]?.image?.startsWith("/") ? product.product_image[0]?.image : `/${product.product_image[0]?.image}`}`
                                     : `${Image_Url}defaultImage.svg`
                               }
                               alt={product.product_image?.[0]?.image_alt || "Product Image"}

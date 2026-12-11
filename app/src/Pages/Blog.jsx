@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from 'react'
 import Image from 'next/image';
 import { CiSearch } from 'react-icons/ci';
-import { Assets_Url, Image_Url } from '../const';
+import { Assets_Url, assetUrl, Image_Url } from '../const';
 import axios from '../Utils/axios';
 import Link from 'next/link';
 import { RiFilter3Line } from 'react-icons/ri';
@@ -145,9 +145,9 @@ function Blog({ initialBlogs = [], initialCategories = [], initialTotalPages = 1
                                             className="rounded-xl w-full h-[220px] md:h-[260px] object-cover"
                                             src={
                                                 data.main_image
-                                                    ? `${Assets_Url}${data.main_image}`
+                                                    ? `${assetUrl(data.main_image)}`
                                                     : data.image
-                                                    ? `${Assets_Url}${data.image}`
+                                                    ? `${assetUrl(data.image)}`
                                                     : `${Assets_Url}/storage/blog_images/default.png`
                                             }
                                             alt={data.title} width={800} height={500} />

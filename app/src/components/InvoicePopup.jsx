@@ -1,7 +1,7 @@
 "use client";
 import React, { useRef } from "react";
 // html2canvas loaded dynamically on demand — not in initial bundle
-import { Assets_Url } from "../const";
+import { Assets_Url, assetUrl } from "../const";
 import { CiCamera } from "react-icons/ci";
 import Link from "next/link";
 import Image from "next/image";
@@ -71,7 +71,7 @@ const InvoicePopup = ({ setIsInvoice, isInvoice, invoicedetails }) => {
                 <div>
                   <Image
                     className="w-20 h-20 rounded-xl border-2 border-[#1E7773]"
-                    src={`${Assets_Url}${item?.image}`}
+                    src={`${assetUrl(item?.image)}`}
                     alt={item?.productName}
                   />
                 </div>

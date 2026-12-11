@@ -86,7 +86,8 @@ const PriceRangeMob = ({ isFilter, setIsFilter, onFilter, isCategoryShown, initi
     return (
         <div className={`fixed lg:hidden flex min-h-screen h-full top-0 z-50 flex flex-col gap-4 sm:w-80 w-full right-0  pt-4 pb-8 px-4 transition-transform duration-300 border-l-2 border-[#1E7773] bg-[#20202c]  bg-opacity-100 overflow-y-auto ${isFilter ? 'translate-x-0' : 'translate-x-full'}`}>
             <div className="py-4 w-full flex flex-col gap2 text-white rounded-lg">
-                <form>
+                {/* preventDefault: Enter in the search box must not reload the page */}
+                <form onSubmit={(e) => e.preventDefault()}>
                     <div>
                         <div className="flex justify-between items-center">
                             <h2 className='text-4xl'>Filter</h2>

@@ -47,7 +47,7 @@ function Blogs() {
         >
             <SafeImage
                 className="rounded-2xl w-full h-[200px] md:h-[380px] object-cover"
-                src={data.main_image ? `${Assets_Url}${data.main_image}` : Image_Not_Found}
+                src={data.main_image ? `${Assets_Url}${data.main_image.startsWith("/") ? data.main_image : `/${data.main_image}`}` : Image_Not_Found}
                 alt={data.title}
                 width={500}
                 height={500}

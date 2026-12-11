@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Assets_Url, Image_Url } from "../../const";
+import { Assets_Url, assetUrl, Image_Url } from "../../const";
 import Hamburger from "../../components/Hamburger";
 import { RxCross2 } from "react-icons/rx";
 import { MdOutlineNavigateBefore } from "react-icons/md";
@@ -114,7 +114,7 @@ function Cart() {
                         <RxCross2 size={16} />
                     </button>
                     <Image
-                        src={`${Assets_Url}${product.product_img}`}
+                        src={`${assetUrl(product.product_img)}`}
                         alt={product.product_name}
                         className="w-12 h-10 border-2 border-[#1E7773] rounded-xl object-cover shrink-0"
                         width={500}
@@ -219,7 +219,7 @@ function Cart() {
                                         <RxCross2 />
                                     </button>
                                     <Image
-                                        src={`${Assets_Url}${product.product_img}`} 
+                                        src={`${assetUrl(product.product_img)}`} 
                                         alt={product.product_name} 
                                         className="w-20 h-16 border-2 border-[#1E7773] rounded-xl object-cover" 
                                         width={500}

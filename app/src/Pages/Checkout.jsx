@@ -18,7 +18,7 @@ const defaultIcon = L.icon({
 import React, { useEffect, useRef, useState } from "react";
 import Hamburger from "../components/Hamburger";
 import { PiCaretDownThin } from "react-icons/pi";
-import { Assets_Url, Image_Url } from "../const";
+import { Assets_Url, assetUrl, Image_Url } from "../const";
 import { MdOutlineNavigateBefore } from "react-icons/md";
 import { RxCross2 } from "react-icons/rx";
 import CheckoutModal from "../components/CheckoutModal";
@@ -708,7 +708,7 @@ formData.forEach((value, key) => {
                             >
                                 <div className="flex items-center">
                                     <Image
-                                        src={`${Assets_Url}${product.product_img}`}
+                                        src={`${assetUrl(product.product_img)}`}
                                         alt={product.name || "image"}
                                         className="w-40 h-32 border-2 border-[#1E7773] rounded-xl object-cover"
                                         width={500} height={500}

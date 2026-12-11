@@ -1,7 +1,11 @@
 import React from "react";
-import { Assets_Url, Image_Url } from "../const";
-import Image from "next/image";
+import { assetUrl, Image_Url } from "../const";
 import Link from "next/link";
+import SafeImage from "./SafeImage";
+
+// Was `${Assets_Url}CustomHeroAssets/...` (no slash → invalid host → page crash,
+// and the file actually lives under /public/Frontend/Assets/).
+const DEFAULT_HERO_BG = `${Image_Url}CustomHeroAssets/CustomHeroBgImg.svg`;
 
 function CustomHeroSection({
     heading,
@@ -14,12 +18,12 @@ function CustomHeroSection({
     hideContent,
 }) {
     const backgroundImageUrl = custom === "customization" ? "/images/customization-banner.jpeg" : custom === "shop" ? "/images/shop-all-banner.jpeg" : heroImage
-        ? `${Assets_Url}${heroImage}`
+        ? `${assetUrl(heroImage)}`
         : bgImage
             ? bgImage.startsWith("http") || bgImage.startsWith("/")
                 ? bgImage
                 : `${Image_Url}${bgImage}`
-            : `${Assets_Url}CustomHeroAssets/CustomHeroBgImg.svg`;
+            : DEFAULT_HERO_BG;
 
     const isWideHero = custom === "shop" || custom === "customization";
     const isExternalHero = /^https?:\/\//.test(backgroundImageUrl) && !backgroundImageUrl.includes("dbapi.xstoreo.com");
@@ -34,11 +38,14 @@ function CustomHeroSection({
                 ...(isWideHero ? { aspectRatio: "3 / 1" } : {}),
             }}
         >
-            <Image
+            {/* SafeImage: if the banner file is missing (e.g. 422 from the API host),
+                fall back to the default hero background instead of an empty box. */}
+            <SafeImage
                 fill
                 priority
                 unoptimized={isExternalHero}
                 src={backgroundImageUrl}
+                fallbackSrc={DEFAULT_HERO_BG}
                 alt=""
                 className={isWideHero ? "object-contain object-top" : "object-cover"}
                 sizes="100vw"
